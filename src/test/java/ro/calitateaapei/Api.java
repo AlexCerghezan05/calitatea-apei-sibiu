@@ -61,7 +61,8 @@ public final class Api {
       request.header(
           "Cookie",
           String.join(
-              "; ", cookies.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue()).toList()));
+              "; ",
+              cookies.entrySet().stream().map(e -> e.getKey() + "=" + e.getValue()).toList()));
     }
     try {
       HttpResponse<String> response =
