@@ -77,23 +77,35 @@ without new evidence. A rejected proposal is added there with the reason.
 <!-- graffino-agentic:end -->
 
 ## 1. What this repo is
-A web app, not started yet: the repo has no code. Purpose, users and data
-sources are open (Q-001); the name suggests water quality in Sibiu.
+A web app for drinking-water quality by locality in Sibiu county, with email alerts
+(project P63; scope in `README.md`, answer in Q-001). Data comes only from the public
+bulletins of Apă-Canal Sibiu (D-002, C-001). No code yet.
 
 ## 2. Stack and commands
-Not chosen yet (Q-002).
+Java 21 + Spring Boot 3 (Maven), PostgreSQL 16 + Flyway, React + TypeScript (Vite, npm)
+in `frontend/`, one service; Docker Compose locally; JUnit + Testcontainers; CI on
+GitHub Actions (D-001).
 
 ```bash
-# install:    not set (Q-002)
-# build:      not set (Q-002)
-# run:        not set (Q-002)
-# test:       not set (Q-002)
-# lint/types: not set (Q-002)
+# planned — not run yet: the scaffold runs each command and removes this marker
+# install:    ./mvnw -B dependency:go-offline && npm ci --prefix frontend
+# build:      ./mvnw -B package        # builds the frontend too; one jar
+# run:        docker compose up --build   # app + PostgreSQL 16
+#   dev:      docker compose up -d db && ./mvnw spring-boot:run
+#             npm run dev --prefix frontend
+# test:       ./mvnw -B verify         # JUnit + Testcontainers; needs Docker running
+# lint/types: ./mvnw -B spotless:check
+#             npm run lint --prefix frontend        # eslint .
+#             npm run typecheck --prefix frontend   # tsc --noEmit
+# audit:      npm audit --omit=dev --prefix frontend
+#             ./mvnw -B org.owasp:dependency-check-maven:check
 # screenshot: not set (Q-004)
 ```
-Fill these when the stack is chosen; run each once before you write it here.
+Run each command once before you remove the marker.
 
 ## 3. Layout
+- Planned (D-001): the Maven project at the root (`pom.xml`, `src/`), the React app in
+  `frontend/`.
 - `docs/agents/` — the knowledge ledger and the people's guide (`README.md`).
 - `docs/design/` — design guardrails, registry, mocks and screenshots.
 - `.claude/` — the `/plan` and `/build` skills and their agents.
@@ -101,12 +113,16 @@ Fill these when the stack is chosen; run each once before you write it here.
 ## 4. Rules for this repo
 - On Windows, where `python3` opens the Microsoft Store, run the Python tools with `py -X utf8`
   (without `-X utf8` the lint crashes printing its result on a cp1250 console).
+- On Windows, in PowerShell, run the Maven wrapper as `.\mvnw.cmd`.
 
 ## 5. Release
-Not decided (Q-005). No push, tag, release or deploy without the user's go.
+An Azure VM (Ubuntu, Spain Central) behind Caddy; GitHub Actions builds the image and
+publishes it to ghcr.io; every merge to `main` deploys (D-003). Details: Q-007.
+A merge to `main` is a deploy: no merge, push, tag, release or deploy without the
+user's go.
 
 ## 6. Definition of done
-- The test command passes (not set yet, Q-002).
-- The build / type-check command passes (not set yet, Q-002).
+- The test command passes (section 2).
+- The build, lint/types and audit commands pass (section 2).
 - Screenshots of every changed screen, light and dark, compared with `docs/design/DESIGN.md`.
 - New practices recorded as candidate patterns; open points recorded as Q- entries.
