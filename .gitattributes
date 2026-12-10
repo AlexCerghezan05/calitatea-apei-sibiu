@@ -1,0 +1,10 @@
+# Scripts and deploy files run on Linux: keep LF line endings in every checkout.
+*.sh       text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+Dockerfile text eol=lf
+*.sql      text eol=lf
+*.java     text eol=lf
+*.ts       text eol=lf
+*.tsx      text eol=lf
+*.md       text eol=lf
