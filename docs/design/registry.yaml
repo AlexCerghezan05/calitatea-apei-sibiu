@@ -1,5 +1,20 @@
 # docs/design/registry.yaml — every screen and shared component, by DS- ID.
 # Plans, commits, mocks and board files use the ID (tickets don't). kind: foundation | component | screen
 # status: draft (mock drawn) | approved (confirmed on the board) | implemented | deprecated (never delete an entry)
-# IDs: DS-cas-<name> (cas = calitatea-apei-sibiu). No screens yet: the repo has no code.
-designs: []
+# IDs: DS-cas-<name> (cas = calitatea-apei-sibiu).
+designs:
+  - id: DS-cas-tokens
+    kind: foundation
+    status: draft
+    mock: docs/design/mocks/tokens.css
+    notes: proposed tokens (Q-003), light and dark; contrast checked (text >= 4.5:1, borders and focus >= 3:1)
+  - id: DS-cas-home
+    kind: screen
+    status: draft
+    mock: docs/design/mocks/DS-cas-home.html
+    states: visitor, logged in (long email truncated with title), empty (no bulletins yet); light, dark
+  - id: DS-cas-login
+    kind: screen
+    status: draft
+    mock: docs/design/mocks/DS-cas-login.html
+    states: default, loading, wrong credentials, too many attempts (429), network error; light, dark

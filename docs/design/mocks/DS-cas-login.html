@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-cas-login · Intră în cont (mock, draft)</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+<div class="mock-bar" role="toolbar" aria-label="Controale machetă">
+  <span>Machetă DS-cas-login · draft</span>
+  <button type="button" data-theme-set="light">Light</button>
+  <button type="button" data-theme-set="dark">Dark</button>
+  <button type="button" data-state-set="default">Implicit</button>
+  <button type="button" data-state-set="loading">Se încarcă</button>
+  <button type="button" data-state-set="invalid">Date greșite</button>
+  <button type="button" data-state-set="limited">Prea multe încercări</button>
+  <button type="button" data-state-set="network">Eroare de rețea</button>
+</div>
+
+<header class="header">
+  <a class="brand" href="DS-cas-home.html">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></svg>
+    Calitatea apei · Sibiu
+  </a>
+</header>
+
+<main>
+  <h1>Intră în cont</h1>
+  <p class="muted">Contul e pentru abonați și admin. Ca vizitator vezi datele fără cont.</p>
+
+  <form class="card" novalidate>
+    <div class="message message-error" role="alert" data-state="invalid" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
+      <p>Emailul sau parola nu sunt corecte. Verifică-le și încearcă din nou.</p>
+    </div>
+    <div class="message message-error" role="alert" data-state="limited" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6 3.2 1.9-1 1.7L11 13.7V7h2v5.6Z"/></svg>
+      <p>Prea multe încercări pentru acest cont. Încearcă din nou peste 12 minute.</p>
+    </div>
+    <div class="message message-error" role="alert" data-state="network" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
+      <p>Nu am putut contacta serverul. Verifică conexiunea și încearcă din nou.</p>
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="parola">Parolă</label>
+      <input id="parola" name="parola" type="password" autocomplete="current-password" required>
+    </div>
+    <button class="button button-primary" type="submit" style="width:100%">
+      <span data-label="default">Intră în cont</span>
+      <span data-label="loading" hidden>Se verifică…</span>
+    </button>
+  </form>
+</main>
+
+<script>
+  // Mock-only: switch theme and form state.
+  const root = document.documentElement;
+  const bar = document.querySelectorAll('.mock-bar button');
+  const submit = document.querySelector('button[type=submit]');
+  let state = 'default';
+  function render() {
+    document.querySelectorAll('[data-state]').forEach(el => { el.hidden = el.dataset.state !== state; });
+    submit.disabled = state === 'loading';
+    submit.querySelector('[data-label=default]').hidden = state === 'loading';
+    submit.querySelector('[data-label=loading]').hidden = state !== 'loading';
+    document.querySelectorAll('input').forEach(i => i.setAttribute('aria-invalid', String(state === 'invalid')));
+    bar.forEach(b => b.setAttribute('aria-pressed',
+      String(b.dataset.themeSet === (root.dataset.theme || '') || b.dataset.stateSet === state)));
+  }
+  bar.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.themeSet) root.dataset.theme = b.dataset.themeSet;
+    if (b.dataset.stateSet) state = b.dataset.stateSet;
+    render();
+  }));
+  document.querySelector('form').addEventListener('submit', e => e.preventDefault());
+  render();
+</script>
+</body>
+</html>

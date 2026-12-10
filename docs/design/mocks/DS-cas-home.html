@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-cas-home · Calitatea apei · Sibiu (mock, draft)</title>
+<link rel="stylesheet" href="tokens.css">
+</head>
+<body>
+<div class="mock-bar" role="toolbar" aria-label="Controale machetă">
+  <span>Machetă DS-cas-home · draft</span>
+  <button type="button" data-theme-set="light">Light</button>
+  <button type="button" data-theme-set="dark">Dark</button>
+  <button type="button" data-auth-set="visitor">Vizitator</button>
+  <button type="button" data-auth-set="user">Autentificat</button>
+</div>
+
+<header class="header">
+  <a class="brand" href="#">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></svg>
+    Calitatea apei · Sibiu
+  </a>
+  <a class="button button-secondary" href="DS-cas-login.html" data-auth="visitor">Intră în cont</a>
+  <span data-auth="user" hidden style="display:flex;align-items:center;gap:var(--space-3)">
+    <span class="muted" style="overflow:hidden;text-overflow:ellipsis;max-width:12rem" title="ana.popescu.foarte.lung@exemplu.ro">ana.popescu.foarte.lung@exemplu.ro</span>
+    <button class="button button-secondary" type="button">Ieși din cont</button>
+  </span>
+</header>
+
+<main>
+  <h1>Calitatea apei · Sibiu</h1>
+  <p>Calitatea apei potabile pe localități din județul Sibiu, din buletinele publice ale Apă-Canal Sibiu.</p>
+
+  <section class="card" aria-labelledby="statusuri">
+    <h2 id="statusuri">Ce înseamnă statusurile</h2>
+    <ul class="status-list">
+      <li class="status status-bun">
+        <span class="status-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>
+          Bun
+        </span>
+        <span>Ultimul buletin e recent și se încadrează în valorile limită.</span>
+      </li>
+      <li class="status status-date-vechi">
+        <span class="status-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6 3.2 1.9-1 1.7L11 13.7V7h2v5.6Z"/></svg>
+          Date vechi
+        </span>
+        <span>Ultimul buletin e mai vechi decât pragul de vechime. Nu înseamnă „bun”.</span>
+      </li>
+      <li class="status status-depasire">
+        <span class="status-label">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
+          Depășire
+        </span>
+        <span>Un buletin are o valoare în afara valorii limită a parametrului ei.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="empty" aria-labelledby="gol">
+    <h2 id="gol">Încă nu avem buletine</h2>
+    <p class="muted">Localitățile apar aici după primul import din monitorizarea operațională a Apă-Canal Sibiu.</p>
+  </section>
+</main>
+
+<script>
+  // Mock-only: switch theme and visitor/logged-in header.
+  const root = document.documentElement;
+  const bar = document.querySelectorAll('.mock-bar button');
+  function press() {
+    bar.forEach(b => b.setAttribute('aria-pressed',
+      String(b.dataset.themeSet === (root.dataset.theme || '') || b.dataset.authSet === (root.dataset.auth || 'visitor'))));
+  }
+  bar.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.themeSet) root.dataset.theme = b.dataset.themeSet;
+    if (b.dataset.authSet) {
+      root.dataset.auth = b.dataset.authSet;
+      document.querySelectorAll('[data-auth]').forEach(el => { el.hidden = el.dataset.auth !== b.dataset.authSet; });
+    }
+    press();
+  }));
+  press();
+</script>
+</body>
+</html>
