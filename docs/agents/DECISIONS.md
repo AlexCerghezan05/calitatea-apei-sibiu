@@ -25,14 +25,15 @@
   - Local: Docker Compose (app + Postgres).
   - Tests: JUnit 5 + Testcontainers against a real PostgreSQL 16 (no in-memory database).
   - Checks: Spotless (google-java-format) for Java; ESLint and `tsc --noEmit` for the
-    frontend; vulnerable dependencies with `npm audit --omit=dev` and the OWASP
-    dependency-check Maven plugin. All of them run in CI.
+    frontend; vulnerable dependencies with `npm audit --omit=dev` and OSV-Scanner
+    (google/osv-scanner) on `pom.xml` and `frontend/package-lock.json`, which needs no API
+    key and no secret. All of them run in CI.
   - CI: GitHub Actions.
 - **Why:** the stack of the owner's previous project (Q-002). The course (Lab 2) requires a
   linter in CI.
-- **Evidence:** the owner's answer to Q-002 and the plan review, 2026-12-10. The choice of
-  Spotless over Checkstyle and of OWASP dependency-check was made by the agent at the
-  owner's request ("propune") and is not confirmed yet.
+- **Evidence:** the owner's answer to Q-002 and the plan review, 2026-12-10: Spotless over
+  Checkstyle, and OSV-Scanner instead of OWASP dependency-check, chosen by the owner.
+- **Confirmed:** 2026-12-10
 
 ## D-002 · Data source: Apă-Canal Sibiu only
 - **Status:** approved

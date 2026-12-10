@@ -98,7 +98,7 @@ GitHub Actions (D-001).
 #             npm run lint --prefix frontend        # eslint .
 #             npm run typecheck --prefix frontend   # tsc --noEmit
 # audit:      npm audit --omit=dev --prefix frontend
-#             ./mvnw -B org.owasp:dependency-check-maven:check
+#             osv-scanner scan source -L pom.xml -L frontend/package-lock.json   # google/osv-scanner
 # screenshot: not set (Q-004)
 ```
 Run each command once before you remove the marker.
