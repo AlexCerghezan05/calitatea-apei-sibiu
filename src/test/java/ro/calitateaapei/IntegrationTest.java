@@ -1,6 +1,7 @@
 package ro.calitateaapei;
 
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
@@ -10,6 +11,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
  * through the same DB_* variables as in production, so the required-settings check runs too.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@ActiveProfiles("test")
 public abstract class IntegrationTest {
 
   protected static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16");
