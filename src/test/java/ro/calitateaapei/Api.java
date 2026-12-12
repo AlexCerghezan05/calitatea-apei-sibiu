@@ -40,6 +40,9 @@ public final class Api {
       if (!cookies.containsKey("XSRF-TOKEN")) {
         get("/api/auth/csrf");
       }
+      if (!cookies.containsKey("XSRF-TOKEN")) {
+        throw new IllegalStateException("No XSRF-TOKEN cookie after GET /api/auth/csrf");
+      }
       request.header("X-XSRF-TOKEN", cookies.get("XSRF-TOKEN"));
     }
     return send(request);
