@@ -27,7 +27,13 @@ public class SecurityConfig {
     http.csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
         .authorizeHttpRequests(auth ->
             auth.requestMatchers(
-                    "/api/health", "/api/auth/csrf", "/api/auth/login", "/api/auth/logout")
+                    "/api/health",
+                    "/api/auth/csrf",
+                    "/api/auth/login",
+                    "/api/auth/logout",
+                    "/api/docs",
+                    "/api/docs/**",
+                    "/api/swagger-ui/**")
                 .permitAll()
                 .requestMatchers("/api/admin/**")
                 .hasRole("ADMIN")

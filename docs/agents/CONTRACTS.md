@@ -19,7 +19,8 @@
 ### C-002 · API-ul HTTP al aplicației
 - **Status:** approved
 - **Interface:**
-  - Specificația generată: `GET /api/docs/openapi.json`; Swagger UI: `/api/docs`, ambele publice.
+  - Specificația generată: `GET /api/docs/openapi.json`; Swagger UI: `/api/docs` (redirect la
+    `/api/swagger-ui/index.html`), ambele publice.
   - `GET /api/health` → 200 `{"status":"UP"}` când baza de date răspunde, altfel 503
     `{"status":"DOWN"}`. Public.
   - `GET /api/auth/csrf` → 204 și setează cookie-ul `XSRF-TOKEN`. Public.

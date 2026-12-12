@@ -18,3 +18,10 @@ server:
         http-only: true
         secure: true
         same-site: lax
+
+# C-002: the generated spec and Swagger UI, public.
+springdoc:
+  api-docs:
+    path: /api/docs/openapi.json
+  swagger-ui:
+    path: /api/docs
