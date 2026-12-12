@@ -9,3 +9,12 @@ spring:
     hikari:
       # /api/health must answer quickly when the database is down (default: 30000 ms).
       connection-timeout: 3000 # ms
+
+server:
+  servlet:
+    session:
+      cookie:
+        # D-005. Browsers accept Secure on http://localhost too.
+        http-only: true
+        secure: true
+        same-site: lax
