@@ -9,11 +9,30 @@
 <!-- graffino-agentic:end -->
 
 ## Index
+- C-002 · API-ul HTTP al aplicației · provided
 - C-001 · Apă-Canal Sibiu: water-quality bulletins · external
 
 ---
 
 ## Provided
+
+### C-002 · API-ul HTTP al aplicației
+- **Status:** approved
+- **Interface:**
+  - Specificația generată: `GET /api/docs/openapi.json`; Swagger UI: `/api/docs`, ambele publice.
+  - `GET /api/health` → 200 `{"status":"UP"}` când baza de date răspunde, altfel 503
+    `{"status":"DOWN"}`. Public.
+  - `GET /api/auth/csrf` → 204 și setează cookie-ul `XSRF-TOKEN`. Public.
+  - `POST /api/auth/login`, corp `{"email","password"}`, header `X-XSRF-TOKEN` → 200
+    `{"email","role"}` și cookie-ul de sesiune `SESSION`; 401 `{"error":"invalid_credentials"}`
+    (același răspuns pentru email necunoscut și parolă greșită); 403 fără CSRF; 429 cu
+    `Retry-After` și `{"error":"too_many_attempts","retryAfterSeconds":N}` (D-006).
+  - `POST /api/auth/logout`, header `X-XSRF-TOKEN` → 204, sesiunea invalidată.
+  - `GET /api/me` → 200 `{"email","role"}`; 401 fără login.
+  - `GET /api/admin/ping` → 200 `{"status":"ok"}` pentru ADMIN; 403 pentru ABONAT; 401 fără login.
+  - Rolul e `ABONAT` sau `ADMIN`, stabilit de server (D-005).
+- **Consumers:** `frontend/src/api.ts` (pasul 12 din scaffold, încă nescris).
+- **Evidence:** planul scaffold-ului, aprobat de owner la 2026-12-10.
 
 ## Consumed
 

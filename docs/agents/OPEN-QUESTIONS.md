@@ -20,6 +20,10 @@
 - Q-009 · How often does the scheduled import run?
 - Q-010 · Which service sends the alert emails?
 - Q-011 · Are the Brașov county localities in the app?
+- Q-012 · Cu ce rulăm testele de frontend și E2E?
+- Q-013 · Ce IP de client salvăm în spatele lui Caddy?
+- Q-014 · Ce setări au cookie-urile în producție?
+- Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
 
 ---
 
@@ -117,3 +121,36 @@
 - **Who answers:** the repo owner
 - **Answer:**
 - **Recorded as:**
+
+## Q-012 · Cu ce rulăm testele de frontend și E2E?
+- **Status:** open
+- **Blocks:** testele automate pentru paginile din `frontend/`; testele E2E cerute de Lab 2 în CI.
+- **Who answers:** owner-ul
+- **Answer:**
+- **Recorded as:**
+- **Note:** owner-ul înclină spre Playwright (2026-12-10), care ar acoperi și screenshot-urile (Q-004).
+
+## Q-013 · Ce IP de client salvăm în spatele lui Caddy?
+- **Status:** open
+- **Blocks:** coloana `ip` din `login_attempts` (D-006); orice regulă după IP.
+- **Who answers:** owner-ul, odată cu detaliile de deploy (Q-007)
+- **Answer:**
+- **Recorded as:**
+- **Note:** fără încredere în `X-Forwarded-For`, aplicația vede IP-ul lui Caddy.
+
+## Q-014 · Ce setări au cookie-urile în producție?
+- **Status:** open
+- **Blocks:** cookie-urile `SESSION` și `XSRF-TOKEN` în producție (D-005).
+- **Who answers:** owner-ul, odată cu domeniul (Q-007)
+- **Answer:**
+- **Recorded as:**
+- **Note:** prefixul `__Host-`, `Domain`, și `server.forward-headers-strategy`, ca
+  `XSRF-TOKEN` să primească `Secure` în spatele lui Caddy (îl pune doar pe cereri HTTPS).
+
+## Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
+- **Status:** open
+- **Blocks:** curățarea tabelei `login_attempts` (D-006); date personale.
+- **Who answers:** owner-ul
+- **Answer:**
+- **Recorded as:**
+- **Note:** regula are nevoie doar de ultimele 15 minute; acum nu se șterge nimic.

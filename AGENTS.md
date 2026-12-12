@@ -114,6 +114,9 @@ Run each command once before you remove the marker.
 - On Windows, where `python3` opens the Microsoft Store, run the Python tools with `py -X utf8`
   (without `-X utf8` the lint crashes printing its result on a cp1250 console).
 - On Windows, in PowerShell, run the Maven wrapper as `.\mvnw.cmd`.
+- Nu faci commit dacă testele sau lint-ul pică. Decizi după codul de ieșire al comenzii de
+  test sau de lint, niciodată după un `grep` sau `tail` pe output-ul ei (un pipeline întoarce
+  codul ultimei comenzi). Commit-ul 9e013b8 a intrat roșu așa și rămâne în istoric ca exemplu.
 
 ## 5. Release
 An Azure VM (Ubuntu, Spain Central) behind Caddy; GitHub Actions builds the image and
