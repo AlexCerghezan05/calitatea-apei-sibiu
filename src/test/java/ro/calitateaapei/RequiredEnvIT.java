@@ -45,8 +45,7 @@ class RequiredEnvIT {
     settings.put("SEED_ABONAT_EMAIL", "abonat@test.local");
     settings.put("SEED_ADMIN_EMAIL", "admin@test.local");
     settings.put("SEED_ADMIN_PASSWORD", "parola-admin");
-    assertStartFails(
-        settings, "dev", "Missing required environment variable SEED_ABONAT_PASSWORD");
+    assertStartFails(settings, "dev", "Missing required environment variable SEED_ABONAT_PASSWORD");
   }
 
   @Test
