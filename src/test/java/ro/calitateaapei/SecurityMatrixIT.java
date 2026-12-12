@@ -27,6 +27,9 @@ class SecurityMatrixIT extends IntegrationTest {
     "VIZITATOR, /api/admin/ping, 401",
     "ABONAT,    /api/admin/ping, 403",
     "ADMIN,     /api/admin/ping, 200",
+    "VIZITATOR, /api/docs/openapi.json, 200",
+    "ABONAT,    /api/docs/openapi.json, 200",
+    "ADMIN,     /api/docs/openapi.json, 200",
   })
   void roleAndRoute(String role, String path, int expected) {
     Api api = new Api(port);
