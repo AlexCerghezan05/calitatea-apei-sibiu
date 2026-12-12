@@ -29,6 +29,8 @@ public class SecurityConfig {
             auth.requestMatchers(
                     "/api/health", "/api/auth/csrf", "/api/auth/login", "/api/auth/logout")
                 .permitAll()
+                .requestMatchers("/api/admin/**")
+                .hasRole("ADMIN")
                 .requestMatchers("/api/**")
                 .authenticated()
                 .anyRequest()
