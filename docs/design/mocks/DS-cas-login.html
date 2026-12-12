@@ -5,41 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS-cas-login · Intră în cont (mock, draft)</title>
 <link rel="stylesheet" href="tokens.css">
+<style>
+  /* Screen layout for DS-cas-login: tokens only. */
+  main { display: grid; place-items: start center; padding: var(--space-8) var(--space-4); }
+  .login-card {
+    width: 100%; max-width: 24rem; padding: var(--space-6);
+    background: var(--color-surface); border: 1px solid var(--color-divider);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  }
+  .login-card h1 { font-size: var(--font-size-xl); line-height: var(--line-height-xl); margin: 0 0 var(--space-6); }
+  .login-card .button { width: 100%; }
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v7h-2V7Zm0 9h2v2h-2v-2Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm1 3h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
+</svg>
+
 <div class="mock-bar" role="toolbar" aria-label="Controale machetă">
-  <span>Machetă DS-cas-login · draft</span>
-  <button type="button" data-theme-set="light">Light</button>
-  <button type="button" data-theme-set="dark">Dark</button>
-  <button type="button" data-state-set="default">Implicit</button>
-  <button type="button" data-state-set="loading">Se încarcă</button>
-  <button type="button" data-state-set="invalid">Date greșite</button>
-  <button type="button" data-state-set="limited">Prea multe încercări</button>
-  <button type="button" data-state-set="network">Eroare de rețea</button>
+  <strong>Machetă DS-cas-login · draft</strong>
+  <span class="group"><button type="button" data-set="theme:light">Light</button><button type="button" data-set="theme:dark">Dark</button></span>
+  <span class="group">
+    <button type="button" data-set="state:default">Implicit</button>
+    <button type="button" data-set="state:loading">Se încarcă</button>
+    <button type="button" data-set="state:invalid">Date greșite</button>
+    <button type="button" data-set="state:limited">Prea multe încercări</button>
+    <button type="button" data-set="state:network">Eroare de rețea</button>
+  </span>
 </div>
 
 <header class="header">
-  <a class="brand" href="DS-cas-home.html">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></svg>
-    Calitatea apei · Sibiu
-  </a>
+  <a class="brand" href="DS-cas-home.html"><svg width="24" height="24" aria-hidden="true"><use href="#i-drop"/></svg><span>Calitatea apei · Sibiu</span></a>
 </header>
 
 <main>
-  <h1>Intră în cont</h1>
-  <p class="muted">Contul e pentru abonați și admin. Ca vizitator vezi datele fără cont.</p>
+  <form class="login-card" novalidate onsubmit="return false">
+    <h1>Intră în cont</h1>
 
-  <form class="card" novalidate>
-    <div class="message message-error" role="alert" data-state="invalid" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
+    <div class="message" role="alert" data-error="invalid" hidden>
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg>
       <p>Emailul sau parola nu sunt corecte. Verifică-le și încearcă din nou.</p>
     </div>
-    <div class="message message-error" role="alert" data-state="limited" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6 3.2 1.9-1 1.7L11 13.7V7h2v5.6Z"/></svg>
-      <p>Prea multe încercări pentru acest cont. Încearcă din nou peste 12 minute.</p>
+    <div class="message" role="alert" data-error="limited" hidden>
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-clock"/></svg>
+      <p>Prea multe încercări pentru acest cont. Încearcă din nou peste <span class="num">12</span> minute.</p>
     </div>
-    <div class="message message-error" role="alert" data-state="network" hidden>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
+    <div class="message" role="alert" data-error="network" hidden>
+      <svg width="20" height="20" aria-hidden="true"><use href="#i-alert"/></svg>
       <p>Nu am putut contacta serverul. Verifică conexiunea și încearcă din nou.</p>
     </div>
 
@@ -51,34 +65,38 @@
       <label for="parola">Parolă</label>
       <input id="parola" name="parola" type="password" autocomplete="current-password" required>
     </div>
-    <button class="button button-primary" type="submit" style="width:100%">
-      <span data-label="default">Intră în cont</span>
+    <button class="button button-primary" type="submit">
+      <span data-label="idle">Intră în cont</span>
       <span data-label="loading" hidden>Se verifică…</span>
     </button>
   </form>
 </main>
 
 <script>
-  // Mock-only: switch theme and form state.
+  // Mock-only: theme and form state from the bar or the URL (?theme=dark&state=limited).
+  // Exactly one error message is visible at a time, never several.
   const root = document.documentElement;
-  const bar = document.querySelectorAll('.mock-bar button');
+  const params = new URLSearchParams(location.search);
+  const view = { theme: params.get('theme') || localStorage.getItem('cas-theme') || 'light', state: params.get('state') || 'default' };
   const submit = document.querySelector('button[type=submit]');
-  let state = 'default';
   function render() {
-    document.querySelectorAll('[data-state]').forEach(el => { el.hidden = el.dataset.state !== state; });
-    submit.disabled = state === 'loading';
-    submit.querySelector('[data-label=default]').hidden = state === 'loading';
-    submit.querySelector('[data-label=loading]').hidden = state !== 'loading';
-    document.querySelectorAll('input').forEach(i => i.setAttribute('aria-invalid', String(state === 'invalid')));
-    bar.forEach(b => b.setAttribute('aria-pressed',
-      String(b.dataset.themeSet === (root.dataset.theme || '') || b.dataset.stateSet === state)));
+    root.dataset.theme = view.theme;
+    document.querySelectorAll('[data-error]').forEach(el => { el.hidden = el.dataset.error !== view.state; });
+    const loading = view.state === 'loading';
+    submit.disabled = loading;
+    submit.querySelector('[data-label=idle]').hidden = loading;
+    submit.querySelector('[data-label=loading]').hidden = !loading;
+    document.querySelectorAll('input').forEach(i => i.setAttribute('aria-invalid', String(view.state === 'invalid')));
+    document.querySelectorAll('.mock-bar button').forEach(b => {
+      const [k, v] = b.dataset.set.split(':');
+      b.setAttribute('aria-pressed', String(view[k] === v));
+    });
   }
-  bar.forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.themeSet) root.dataset.theme = b.dataset.themeSet;
-    if (b.dataset.stateSet) state = b.dataset.stateSet;
+  document.querySelectorAll('.mock-bar button').forEach(b => b.addEventListener('click', () => {
+    const [k, v] = b.dataset.set.split(':'); view[k] = v;
+    if (k === 'theme') localStorage.setItem('cas-theme', v); // display preference only
     render();
   }));
-  document.querySelector('form').addEventListener('submit', e => e.preventDefault());
   render();
 </script>
 </body>

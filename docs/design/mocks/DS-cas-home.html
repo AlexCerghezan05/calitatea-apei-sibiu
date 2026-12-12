@@ -5,82 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DS-cas-home · Calitatea apei · Sibiu (mock, draft)</title>
 <link rel="stylesheet" href="tokens.css">
+<style>
+  /* Screen layout for DS-cas-home: tokens only. */
+  .search { padding: var(--space-4); background: var(--color-surface); border-bottom: 1px solid var(--color-divider); }
+  .search label { display: block; font-weight: var(--font-weight-semibold); margin-bottom: var(--space-2); }
+  .search-box { position: relative; }
+  .search-box svg { position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; }
+  .search input {
+    width: 100%; min-height: var(--search-min-height);
+    padding: 0 var(--space-4) 0 var(--space-12);
+    font: inherit; font-size: var(--font-size-lg); color: var(--color-text);
+    background: var(--color-surface); border: 2px solid var(--color-border); border-radius: var(--radius-lg);
+  }
+  .search input:focus-visible { border-color: var(--color-primary); }
+
+  .map {
+    position: relative; height: var(--map-height-mobile); min-height: 12rem;
+    background: var(--color-map); border-bottom: 2px solid var(--color-accent); overflow: hidden;
+  }
+  .map-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--color-surface); opacity: 0.7; }
+  .map-note { position: absolute; left: var(--space-3); bottom: var(--space-3); padding: var(--space-1) var(--space-2); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--font-size-sm); }
+  .marker {
+    position: absolute; transform: translate(-50%, -50%);
+    display: grid; place-items: center; width: 2rem; height: 2rem;
+    border: 2px solid var(--color-surface); color: var(--color-surface); cursor: pointer; padding: 0;
+  }
+  .marker-bun { background: var(--color-status-bun-marker); border-radius: var(--radius-pill); }
+  .marker-date-vechi { background: var(--color-status-date-vechi-marker); border-radius: var(--radius-md); }
+  .marker-depasire { background: var(--color-status-depasire-marker); border-radius: var(--radius-md); transform: translate(-50%, -50%) rotate(45deg); }
+  .marker-depasire svg { transform: rotate(-45deg); }
+
+  .results { padding: var(--space-4); }
+  .results-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .brand-title { margin: 0; font-size: var(--font-size-md); line-height: var(--line-height-md); }
+  .results-head h2 { font-size: var(--font-size-lg); line-height: var(--line-height-lg); margin: 0; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .card {
+    display: block; padding: var(--space-4); color: var(--color-text); text-decoration: none;
+    background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  }
+  .card:hover { border-color: var(--color-border); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+  .card-name { font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
+  .card-place { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+  .card-age { margin-top: var(--space-2); font-size: var(--font-size-lg); line-height: var(--line-height-lg); font-weight: var(--font-weight-semibold); }
+  .card-date { color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+  .legend { margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-divider); }
+  .legend h2 { font-size: var(--font-size-md); margin: 0 0 var(--space-3); }
+  .legend dl { margin: 0; display: grid; gap: var(--space-3); }
+  .legend div { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+  .legend dd { margin: 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+
+  .empty { text-align: center; padding: var(--space-8) var(--space-4); background: var(--color-surface); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); }
+  .empty h2 { font-size: var(--font-size-lg); margin: 0 0 var(--space-2); }
+  .empty p { margin: 0; color: var(--color-text-muted); }
+  .skeleton { height: 6.5rem; border-radius: var(--radius-lg); background: var(--color-divider); }
+  @media (prefers-reduced-motion: no-preference) {
+    .skeleton { animation: pulse 1.2s ease-in-out infinite; }
+    @keyframes pulse { 50% { opacity: 0.5; } }
+  }
+
+  /* Wide screens (>= 60rem): map and list side by side. */
+  @media (min-width: 60rem) {
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .map { height: auto; min-height: 0; border-bottom: 0; border-right: 2px solid var(--color-accent); position: sticky; top: 0; align-self: start; height: calc(100vh - 9rem); }
+    .results { max-height: none; }
+  }
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></symbol>
+  <symbol id="i-bun" viewBox="0 0 24 24"><path fill="currentColor" d="M9.5 16.6 4.9 12l1.4-1.4 3.2 3.2 8.2-8.2 1.4 1.4-9.6 9.6Z"/></symbol>
+  <symbol id="i-date-vechi" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm1 3h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
+  <symbol id="i-depasire" viewBox="0 0 24 24"><path fill="currentColor" d="M11 6h2v8h-2V6Zm0 10h2v2h-2v-2Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="currentColor" d="M10 3a7 7 0 1 1-4.2 12.6l-3.1 3.1-1.4-1.4 3.1-3.1A7 7 0 0 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></symbol>
+</svg>
+
 <div class="mock-bar" role="toolbar" aria-label="Controale machetă">
-  <span>Machetă DS-cas-home · draft</span>
-  <button type="button" data-theme-set="light">Light</button>
-  <button type="button" data-theme-set="dark">Dark</button>
-  <button type="button" data-auth-set="visitor">Vizitator</button>
-  <button type="button" data-auth-set="user">Autentificat</button>
+  <strong>Machetă DS-cas-home · draft</strong>
+  <span class="group"><button type="button" data-set="theme:light">Light</button><button type="button" data-set="theme:dark">Dark</button></span>
+  <span class="group"><button type="button" data-set="auth:visitor">Vizitator</button><button type="button" data-set="auth:user">Autentificat</button></span>
+  <span class="group"><button type="button" data-set="state:data">Cu date</button><button type="button" data-set="state:loading">Se încarcă</button><button type="button" data-set="state:empty">Încă nu avem buletine</button></span>
 </div>
 
 <header class="header">
-  <a class="brand" href="#">
-    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></svg>
-    Calitatea apei · Sibiu
-  </a>
+  <a class="brand" href="#"><svg width="24" height="24" aria-hidden="true"><use href="#i-drop"/></svg><h1 class="brand-title">Calitatea apei · Sibiu</h1></a>
   <a class="button button-secondary" href="DS-cas-login.html" data-auth="visitor">Intră în cont</a>
-  <span data-auth="user" hidden style="display:flex;align-items:center;gap:var(--space-3)">
-    <span class="muted" style="overflow:hidden;text-overflow:ellipsis;max-width:12rem" title="ana.popescu.foarte.lung@exemplu.ro">ana.popescu.foarte.lung@exemplu.ro</span>
+  <div class="account" data-auth="user" hidden>
+    <span class="account-email" title="ana.popescu.cu.un.email.lung@exemplu.ro">ana.popescu.cu.un.email.lung@exemplu.ro</span>
     <button class="button button-secondary" type="button">Ieși din cont</button>
-  </span>
+  </div>
 </header>
 
-<main>
-  <h1>Calitatea apei · Sibiu</h1>
-  <p>Calitatea apei potabile pe localități din județul Sibiu, din buletinele publice ale Apă-Canal Sibiu.</p>
+<form class="search" role="search" onsubmit="return false">
+  <label for="q">Strada sau localitatea ta</label>
+  <div class="search-box">
+    <svg width="24" height="24" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="de ex. Str. Țiglari sau Cisnădie" autocomplete="off">
+  </div>
+</form>
 
-  <section class="card" aria-labelledby="statusuri">
-    <h2 id="statusuri">Ce înseamnă statusurile</h2>
-    <ul class="status-list">
-      <li class="status status-bun">
-        <span class="status-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 14.2-4-4 1.4-1.4 2.6 2.6 5.6-5.6 1.4 1.4-7 7Z"/></svg>
-          Bun
-        </span>
-        <span>Ultimul buletin e recent și se încadrează în valorile limită.</span>
+<div class="layout">
+  <section class="map" aria-label="Hartă: puncte de prelevare colorate după status">
+    <svg class="map-art" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 210 C80 190 140 230 220 200 S340 150 400 170" fill="none" stroke="currentColor" stroke-width="10"/>
+      <path d="M120 0 C130 80 110 160 150 300" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M0 90 C100 110 250 70 400 100" fill="none" stroke="currentColor" stroke-width="6"/>
+      <path d="M280 0 C270 100 300 200 260 300" fill="none" stroke="currentColor" stroke-width="4"/>
+    </svg>
+    <div data-state="data">
+      <button class="marker marker-bun" style="left:52%;top:38%" aria-label="Str. Țiglari, Sibiu: Bun" data-name="Str. Țiglari"><svg width="18" height="18" aria-hidden="true"><use href="#i-bun"/></svg></button>
+      <button class="marker marker-date-vechi" style="left:58%;top:66%" aria-label="Cisnădie: Date vechi" data-name="Cisnădie"><svg width="18" height="18" aria-hidden="true"><use href="#i-date-vechi"/></svg></button>
+      <button class="marker marker-depasire" style="left:18%;top:52%" aria-label="Săliște: Depășire" data-name="Săliște"><svg width="18" height="18" aria-hidden="true"><use href="#i-depasire"/></svg></button>
+      <button class="marker marker-bun" style="left:42%;top:56%" aria-label="Veștem: Bun" data-name="Veștem"><svg width="18" height="18" aria-hidden="true"><use href="#i-bun"/></svg></button>
+      <button class="marker marker-date-vechi" style="left:38%;top:24%" aria-label="Șura Mare: Date vechi" data-name="Șura Mare"><svg width="18" height="18" aria-hidden="true"><use href="#i-date-vechi"/></svg></button>
+      <button class="marker marker-bun" style="left:47%;top:44%" aria-label="Str. Constantin Noica, Sibiu: Bun" data-name="Str. Constantin Noica"><svg width="18" height="18" aria-hidden="true"><use href="#i-bun"/></svg></button>
+    </div>
+    <span class="map-note">Hartă (Leaflet, mai târziu)</span>
+  </section>
+
+  <section class="results" aria-labelledby="results-title">
+    <div class="results-head">
+      <h2 id="results-title">Străzi și localități</h2>
+      <span class="example-badge" data-state="data">Date de exemplu, nu reale</span>
+    </div>
+
+    <ul class="cards" data-state="data">
+      <li data-name="Str. Țiglari Sibiu">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Str. Țiglari</div><div class="card-place">Sibiu</div></div>
+            <span class="chip chip-bun"><svg width="16" height="16" aria-hidden="true"><use href="#i-bun"/></svg>Bun</span></div>
+          <div class="card-age num">Analiză: acum 6 zile</div>
+          <div class="card-date num">Buletin din 06.12.2026</div>
+        </a>
       </li>
-      <li class="status status-date-vechi">
-        <span class="status-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 10.6 3.2 1.9-1 1.7L11 13.7V7h2v5.6Z"/></svg>
-          Date vechi
-        </span>
-        <span>Ultimul buletin e mai vechi decât pragul de vechime. Nu înseamnă „bun”.</span>
+      <li data-name="Săliște">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Săliște</div><div class="card-place">oraș Săliște</div></div>
+            <span class="chip chip-depasire"><svg width="16" height="16" aria-hidden="true"><use href="#i-depasire"/></svg>Depășire</span></div>
+          <div class="card-age num">Analiză: acum 3 zile</div>
+          <div class="card-date num">Buletin din 09.12.2026</div>
+        </a>
       </li>
-      <li class="status status-depasire">
-        <span class="status-label">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 1 21h22L12 2Zm1 16h-2v-2h2v2Zm0-4h-2V9h2v5Z"/></svg>
-          Depășire
-        </span>
-        <span>Un buletin are o valoare în afara valorii limită a parametrului ei.</span>
+      <li data-name="Veștem Tălmaciu">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Veștem</div><div class="card-place">oraș Tălmaciu</div></div>
+            <span class="chip chip-bun"><svg width="16" height="16" aria-hidden="true"><use href="#i-bun"/></svg>Bun</span></div>
+          <div class="card-age num">Analiză: acum 26 de zile</div>
+          <div class="card-date num">Buletin din 16.11.2026</div>
+        </a>
+      </li>
+      <li data-name="Cisnădie">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Cisnădie</div><div class="card-place">oraș Cisnădie</div></div>
+            <span class="chip chip-date-vechi"><svg width="16" height="16" aria-hidden="true"><use href="#i-date-vechi"/></svg>Date vechi</span></div>
+          <div class="card-age num">Analiză: acum 74 de zile</div>
+          <div class="card-date num">Buletin din 29.09.2026</div>
+        </a>
+      </li>
+      <li data-name="Șura Mare">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Șura Mare</div><div class="card-place">comuna Șura Mare</div></div>
+            <span class="chip chip-date-vechi"><svg width="16" height="16" aria-hidden="true"><use href="#i-date-vechi"/></svg>Date vechi</span></div>
+          <div class="card-age num">Analiză: acum 112 zile</div>
+          <div class="card-date num">Buletin din 22.08.2026</div>
+        </a>
+      </li>
+      <li data-name="Str. Constantin Noica Turnișor Sibiu">
+        <a class="card" href="#">
+          <div class="card-top"><div><div class="card-name">Str. Constantin Noica (cartierul Turnișor), punctul de prelevare de la stația de pompare</div><div class="card-place">Sibiu</div></div>
+            <span class="chip chip-bun"><svg width="16" height="16" aria-hidden="true"><use href="#i-bun"/></svg>Bun</span></div>
+          <div class="card-age num">Analiză: acum 11 zile</div>
+          <div class="card-date num">Buletin din 01.12.2026</div>
+        </a>
       </li>
     </ul>
-  </section>
+    <div class="empty" id="no-match" hidden>
+      <h2>Nu am găsit „<span id="no-match-q"></span>”</h2>
+      <p>Verifică ortografia sau caută localitatea, nu doar strada.</p>
+    </div>
 
-  <section class="empty" aria-labelledby="gol">
-    <h2 id="gol">Încă nu avem buletine</h2>
-    <p class="muted">Localitățile apar aici după primul import din monitorizarea operațională a Apă-Canal Sibiu.</p>
+    <div class="cards" data-state="loading" hidden aria-busy="true" aria-label="Se încarcă">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+
+    <div class="empty" data-state="empty" hidden>
+      <h2>Încă nu avem buletine</h2>
+      <p>Localitățile apar aici după primul import din monitorizarea operațională a Apă-Canal Sibiu.</p>
+    </div>
+
+    <section class="legend" aria-labelledby="legend-title">
+      <h2 id="legend-title">Ce înseamnă statusurile</h2>
+      <dl>
+        <div><dt><span class="chip chip-bun"><svg width="16" height="16" aria-hidden="true"><use href="#i-bun"/></svg>Bun</span></dt>
+          <dd>Ultimul buletin e recent și se încadrează în valorile limită.</dd></div>
+        <div><dt><span class="chip chip-date-vechi"><svg width="16" height="16" aria-hidden="true"><use href="#i-date-vechi"/></svg>Date vechi</span></dt>
+          <dd>Ultimul buletin e mai vechi decât pragul de vechime. Nu înseamnă „bun”.</dd></div>
+        <div><dt><span class="chip chip-depasire"><svg width="16" height="16" aria-hidden="true"><use href="#i-depasire"/></svg>Depășire</span></dt>
+          <dd>Un buletin are o valoare în afara valorii limită a parametrului ei.</dd></div>
+      </dl>
+    </section>
   </section>
-</main>
+</div>
 
 <script>
-  // Mock-only: switch theme and visitor/logged-in header.
+  // Mock-only: theme, header and list state from the bar or the URL (?theme=dark&auth=user&state=empty).
   const root = document.documentElement;
-  const bar = document.querySelectorAll('.mock-bar button');
-  function press() {
-    bar.forEach(b => b.setAttribute('aria-pressed',
-      String(b.dataset.themeSet === (root.dataset.theme || '') || b.dataset.authSet === (root.dataset.auth || 'visitor'))));
+  const params = new URLSearchParams(location.search);
+  const view = { theme: params.get('theme') || localStorage.getItem('cas-theme') || 'light', auth: params.get('auth') || 'visitor', state: params.get('state') || 'data' };
+  const q = document.getElementById('q');
+  function render() {
+    root.dataset.theme = view.theme;
+    document.querySelectorAll('[data-auth]').forEach(el => { el.hidden = el.dataset.auth !== view.auth; });
+    document.querySelectorAll('[data-state]').forEach(el => { el.hidden = el.dataset.state !== view.state; });
+    const term = q.value.trim().toLocaleLowerCase('ro');
+    let shown = 0;
+    document.querySelectorAll('.cards[data-state="data"] li').forEach(li => {
+      const match = !term || li.dataset.name.toLocaleLowerCase('ro').includes(term);
+      li.hidden = !match; if (match) shown++;
+    });
+    document.querySelectorAll('.marker').forEach(m => {
+      m.hidden = !!term && !m.dataset.name.toLocaleLowerCase('ro').includes(term);
+    });
+    document.getElementById('no-match').hidden = view.state !== 'data' || shown > 0;
+    document.getElementById('no-match-q').textContent = q.value.trim();
+    document.querySelectorAll('.mock-bar button').forEach(b => {
+      const [k, v] = b.dataset.set.split(':');
+      b.setAttribute('aria-pressed', String(view[k] === v));
+    });
   }
-  bar.forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.themeSet) root.dataset.theme = b.dataset.themeSet;
-    if (b.dataset.authSet) {
-      root.dataset.auth = b.dataset.authSet;
-      document.querySelectorAll('[data-auth]').forEach(el => { el.hidden = el.dataset.auth !== b.dataset.authSet; });
-    }
-    press();
+  document.querySelectorAll('.mock-bar button').forEach(b => b.addEventListener('click', () => {
+    const [k, v] = b.dataset.set.split(':'); view[k] = v;
+    if (k === 'theme') localStorage.setItem('cas-theme', v); // display preference only
+    render();
   }));
-  press();
+  q.value = params.get('q') || '';
+  q.addEventListener('input', render);
+  render();
 </script>
 </body>
 </html>

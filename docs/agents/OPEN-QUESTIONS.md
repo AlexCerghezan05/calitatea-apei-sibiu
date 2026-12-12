@@ -11,7 +11,7 @@
 ## Index
 - Q-001 · What does the app do, for whom, and where does its data come from? · _answered_
 - Q-002 · Which stack, and which install, build, run, test and lint commands? · _answered_
-- Q-003 · What are the design tokens (colors, type, spacing, themes)?
+- Q-003 · What are the design tokens (colors, type, spacing, themes)? · _answered_
 - Q-004 · How do we screenshot this app?
 - Q-005 · Where does it run, and how is it released? · _answered_
 - Q-006 · What is the age threshold for „date vechi”, and how is a single exceedance treated versus a repeated one?
@@ -24,6 +24,7 @@
 - Q-013 · Ce IP de client salvăm în spatele lui Caddy?
 - Q-014 · Ce setări au cookie-urile în producție?
 - Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
+- Q-016 · Unde stă pe ecran comutatorul light/dark?
 
 ---
 
@@ -57,11 +58,16 @@
 - **Confirmed:** 2026-12-10
 
 ## Q-003 · What are the design tokens (colors, type, spacing, themes)?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** docs/design/DESIGN.md token tables; the first screen mock.
 - **Who answers:** the repo owner (or the designer)
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-12) Tokenurile din `docs/design/mocks/tokens.css`: light implicit, dark
+  doar manual, alegerea ținută în `localStorage`; primary turcoaz `#007A85` (contrast), plus un
+  accent decorativ `#14B8C4` doar fără text (picătura din logo, margini, fundalul hărții);
+  statusuri verde / chihlimbar / roșu, fundal deschis + text închis, niciodată turcoaz; font de
+  sistem cu cifre de lățime egală. Machetele DS-cas-home și DS-cas-login confirmate.
+- **Recorded as:** docs/design/DESIGN.md (Theme, Tokens), docs/design/registry.yaml
+- **Confirmed:** 2026-12-12
 
 ## Q-004 · How do we screenshot this app?
 - **Status:** open
@@ -154,3 +160,12 @@
 - **Answer:**
 - **Recorded as:**
 - **Note:** regula are nevoie doar de ultimele 15 minute; acum nu se șterge nimic.
+
+## Q-016 · Unde stă pe ecran comutatorul light/dark?
+- **Status:** open
+- **Blocks:** alegerea manuală a temei (DESIGN.md → Theme) în pasul 12.
+- **Who answers:** owner-ul
+- **Answer:**
+- **Recorded as:**
+- **Note:** bara de sus are, prin decizia owner-ului, doar „Intră în cont” sau emailul +
+  „Ieși din cont”; machetele comută tema doar din bara de comutare a machetei.

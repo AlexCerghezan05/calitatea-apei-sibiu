@@ -98,30 +98,82 @@ them; a ticket with UI has a design subtask instead (team addon).
 ## Source
 - Design board: none yet (published from `mocks/`, never pulled)
 - Figma: none (regenerated on request)
-- Token source in code: none yet — no code (Q-003)
+- Token source: `docs/design/mocks/tokens.css` (approved 2026-12-12, Q-003). In code from step 12
+  of the scaffold, as CSS custom properties with the same names.
+
+## Theme
+- Light is the default. Dark is chosen manually only, never from the system setting.
+- The choice is remembered in the browser (`localStorage`, key `cas-theme`): a display
+  preference, not a session or a token (D-005 forbids tokens there, not preferences).
+- Where the theme switch sits on screen: Q-016 (the top bar holds only the account actions).
 
 ## Tokens
-> No tokens yet (no code, Q-003). The first UI plan proposes them; filling these tables is a PROPOSAL (AGENTS.md → The gate).
+> Approved by the owner on 2026-12-12 (Q-003). A change to a token is a PROPOSAL.
+> Contrast checked in both themes: text >= 4.5:1; status text on its own status background
+> >= 4.5:1; input borders, focus and map markers >= 3:1.
 
 ### Color
 | Token | Light | Dark | Use |
 |---|---|---|---|
+| `--color-bg` | `#f5f7f8` | `#10181c` | page background |
+| `--color-surface` | `#ffffff` | `#182329` | bars, cards, inputs |
+| `--color-map` | `#dcf1f3` | `#15313a` | map background (accent tint) |
+| `--color-accent` | `#14b8c4` | `#2bb7c2` | **decorative only**: logo drop, decorative lines, map; never text, never input borders |
+| `--color-text` | `#14232b` | `#e8f0f2` | text |
+| `--color-text-muted` | `#4f5f68` | `#a7b6bd` | secondary text |
+| `--color-border` | `#7a8a93` | `#71838c` | input borders (>= 3:1) |
+| `--color-divider` | `#dde4e7` | `#2a3a42` | card borders, separators |
+| `--color-primary` | `#007a85` | `#3fd0da` | buttons, links, focus, accents (turquoise; never a status) |
+| `--color-on-primary` | `#ffffff` | `#04282c` | text on primary |
+| `--color-primary-soft` | `#e0f5f6` | `#123a3e` | soft primary background |
+| `--color-focus` | `#007a85` | `#3fd0da` | focus ring |
+| `--color-error` | `#a3191c` | `#ffa9a9` | error messages and invalid inputs |
+| `--color-status-bun-bg` / `-fg` / `-marker` | `#e3f4e8` / `#1b6532` / `#2e8b4a` | `#16371f` / `#8fdda6` / `#5cc97e` | status Bun (green) |
+| `--color-status-date-vechi-bg` / `-fg` / `-marker` | `#fff3d1` / `#7a5100` / `#a27400` | `#3a2d08` / `#f4cd64` / `#e8b53a` | status Date vechi (amber) |
+| `--color-status-depasire-bg` / `-fg` / `-marker` | `#fde6e6` / `#a3191c` / `#d23434` | `#451718` / `#ffa9a9` / `#ff7a7a` | status Depășire (red) |
+
+A status always shows text and an icon; map markers also differ by shape (circle Bun,
+square Date vechi, diamond Depășire).
 
 ### Typography
 | Token | Family | Size / line height | Weight | Use |
 |---|---|---|---|---|
+| `--font-family` | system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, sans-serif | — | — | all text |
+| `--font-numeric` | `tabular-nums` | — | — | dates, days, numbers (class `num`) |
+| `--font-size-sm` | | 0.875rem / 1.25rem | 400 | secondary text, chips |
+| `--font-size-md` | | 1rem / 1.5rem | 400 | body |
+| `--font-size-lg` | | 1.125rem / 1.625rem | 600 | search, analysis age, section titles |
+| `--font-size-xl` | | 1.5rem / 2rem | 600 | screen title |
 
 ### Spacing
 | Token | Value |
 |---|---|
+| `--space-1` | 0.25rem |
+| `--space-2` | 0.5rem |
+| `--space-3` | 0.75rem |
+| `--space-4` | 1rem |
+| `--space-6` | 1.5rem |
+| `--space-8` | 2rem |
+| `--space-12` | 3rem |
 
 ### Radius, shadow, motion
 | Token | Value | Use |
 |---|---|---|
+| `--radius-md` | 0.5rem | buttons, inputs, markers |
+| `--radius-lg` | 0.75rem | cards, search |
+| `--radius-pill` | 999px | status chips |
+| `--shadow-card` | `0 1px 2px rgb(20 35 43 / 0.08)` (dark: none) | cards |
+| `--focus-ring` | `0 0 0 3px var(--color-focus)` | focus |
+| `--duration-fast` | 150ms (0ms with reduced motion) | hover |
+| `--control-min-height` | 2.75rem | buttons, inputs (44 px hit target) |
+| `--search-min-height` | 3.5rem | search field |
+| `--map-height-mobile` | 33vh | map above the list on small screens |
 
 ### Breakpoints / window sizes
 | Name | Min | Max |
 |---|---|---|
+| mobile (default) | 0 | 59.99rem |
+| wide (map and list side by side) | 60rem | — |
 
 ## Hard-coded values found (to migrate)
 | path:line | Value | Should be |

@@ -5,16 +5,25 @@
 designs:
   - id: DS-cas-tokens
     kind: foundation
-    status: draft
+    status: approved
     mock: docs/design/mocks/tokens.css
-    notes: proposed tokens (Q-003), light and dark; contrast checked (text >= 4.5:1, borders and focus >= 3:1)
+    notes: >-
+      proposed tokens (Q-003): light default, dark optional; turquoise primary, never a status;
+      status colors green/amber/red with light background + dark text of the same hue;
+      tabular numbers for dates and days; decorative accent #14b8c4 (no text). Contrast
+      checked in both themes. Approved 2026-12-12.
   - id: DS-cas-home
     kind: screen
-    status: draft
+    status: approved
     mock: docs/design/mocks/DS-cas-home.html
-    states: visitor, logged in (long email truncated with title), empty (no bulletins yet); light, dark
+    states: >-
+      visitor or logged in (never both; long email truncated with title); with example data,
+      loading (skeleton), no bulletins yet, search without results; mobile (map ~1/3 of the
+      screen above the list) and wide >= 60rem (map and list side by side); light, dark
   - id: DS-cas-login
     kind: screen
-    status: draft
+    status: approved
     mock: docs/design/mocks/DS-cas-login.html
-    states: default, loading, wrong credentials, too many attempts (429), network error; light, dark
+    states: >-
+      default, loading, wrong credentials, too many attempts (minutes left), network error —
+      one error at a time; light, dark
