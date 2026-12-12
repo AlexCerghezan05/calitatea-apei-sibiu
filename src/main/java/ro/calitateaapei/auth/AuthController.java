@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -38,15 +40,21 @@ public class AuthController {
 
   public record LoginRequest(@NotBlank String email, @NotBlank String password) {}
 
+  public record TooManyAttempts(String error, int retryAfterSeconds) {}
+
   private final AuthenticationManager authenticationManager;
+  private final LoginRateLimiter rateLimiter;
   private final SessionAuthenticationStrategy sessionStrategy;
   private final LogoutHandler logoutHandler;
   private final SecurityContextRepository contextRepository =
       new HttpSessionSecurityContextRepository();
 
   public AuthController(
-      AuthenticationManager authenticationManager, CookieCsrfTokenRepository csrfTokens) {
+      AuthenticationManager authenticationManager,
+      LoginRateLimiter rateLimiter,
+      CookieCsrfTokenRepository csrfTokens) {
     this.authenticationManager = authenticationManager;
+    this.rateLimiter = rateLimiter;
     this.sessionStrategy =
         new CompositeSessionAuthenticationStrategy(
             List.of(
@@ -69,16 +77,24 @@ public class AuthController {
       @Valid @RequestBody LoginRequest body,
       HttpServletRequest request,
       HttpServletResponse response) {
+    String email = Emails.normalize(body.email());
+    Optional<Integer> retryAfter = rateLimiter.retryAfterSeconds(email);
+    if (retryAfter.isPresent()) {
+      return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+          .header(HttpHeaders.RETRY_AFTER, retryAfter.get().toString())
+          .body(new TooManyAttempts("too_many_attempts", retryAfter.get()));
+    }
     Authentication authentication;
     try {
       authentication =
           authenticationManager.authenticate(
-              UsernamePasswordAuthenticationToken.unauthenticated(
-                  Emails.normalize(body.email()), body.password()));
+              UsernamePasswordAuthenticationToken.unauthenticated(email, body.password()));
     } catch (AuthenticationException e) {
+      rateLimiter.record(email, request.getRemoteAddr(), false);
       return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
           .body(Map.of("error", "invalid_credentials"));
     }
+    rateLimiter.record(email, request.getRemoteAddr(), true);
     sessionStrategy.onAuthentication(authentication, request, response);
     SecurityContext context = SecurityContextHolder.createEmptyContext();
     context.setAuthentication(authentication);
