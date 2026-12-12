@@ -7,5 +7,5 @@ spring:
     username: ${DB_USER}
     password: ${DB_PASSWORD}
     hikari:
-      # /api/health must answer quickly when the database is down (default: 30 s).
-      connection-timeout: 3s
+      # /api/health must answer quickly when the database is down (default: 30000 ms).
+      connection-timeout: 3000 # ms
