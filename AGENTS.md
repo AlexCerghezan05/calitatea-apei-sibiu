@@ -79,33 +79,40 @@ without new evidence. A rejected proposal is added there with the reason.
 ## 1. What this repo is
 A web app for drinking-water quality by locality in Sibiu county, with email alerts
 (project P63; scope in `README.md`, answer in Q-001). Data comes only from the public
-bulletins of Apă-Canal Sibiu (D-002, C-001). No code yet.
+bulletins of Apă-Canal Sibiu (D-002, C-001). The scaffold is built (login, session, rate
+limit, test accounts, OpenAPI, the home and login screens); the bulletin import is not.
 
 ## 2. Stack and commands
 Java 21 + Spring Boot 4.1 (Maven), PostgreSQL 16 + Flyway, React + TypeScript (Vite, npm)
 in `frontend/`, one service; Docker Compose locally; JUnit + Testcontainers; CI on
 GitHub Actions (D-008).
 
+Every command below was run on 2026-12-15 (Windows, Git Bash). First `cp .env.example .env`
+and fill every value: the app refuses to start without them (D-007).
+
 ```bash
-# planned — not run yet: the scaffold runs each command and removes this marker
 # install:    ./mvnw -B dependency:go-offline && npm ci --prefix frontend
-# build:      ./mvnw -B package        # builds the frontend too; one jar
-# run:        docker compose up --build   # app + PostgreSQL 16
-#   dev:      docker compose up -d db && ./mvnw spring-boot:run
-#             npm run dev --prefix frontend
+# build:      ./mvnw -B package        # builds the frontend too; one jar in target/
+# run:        docker compose up --build   # app on :8080 + PostgreSQL 16 + Mailpit (:8025)
+#   dev:      docker compose up -d db
+#             set -a && . ./.env && set +a && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+#             npm run dev --prefix frontend   # :5173, proxies /api to :8080
+#             # start Vite only after spring-boot:run is up: it runs `npm ci` and rewrites node_modules
 # test:       ./mvnw -B verify         # JUnit + Testcontainers; needs Docker running
 # lint/types: ./mvnw -B spotless:check
 #             npm run lint --prefix frontend        # eslint .
-#             npm run typecheck --prefix frontend   # tsc --noEmit
+#             npm run typecheck --prefix frontend   # tsc -b; noEmit is set in tsconfig.*.json
 # audit:      npm audit --omit=dev --prefix frontend
-#             osv-scanner scan source -L pom.xml -L frontend/package-lock.json   # google/osv-scanner
+#             docker run --rm -v "$PWD:/src" -w /src ghcr.io/google/osv-scanner-action:v2.7.1 \
+#               --lockfile=pom.xml --lockfile=frontend/package-lock.json   # same image as CI
+# ci:         .github/workflows/ci.yml runs all of the checks above on every push and PR
 # screenshot: not set (Q-004)
 ```
-Run each command once before you remove the marker.
 
 ## 3. Layout
-- Planned (D-008): the Maven project at the root (`pom.xml`, `src/`), the React app in
-  `frontend/`.
+- The Maven project at the root (`pom.xml`, `src/`), the React app in `frontend/` (D-008).
+  Details: `docs/agents/ARCHITECTURE.md`.
+- `.github/workflows/ci.yml` — CI, one job with every check.
 - `docs/agents/` — the knowledge ledger and the people's guide (`README.md`).
 - `docs/design/` — design guardrails, registry, mocks and screenshots.
 - `.claude/` — the `/plan` and `/build` skills and their agents.

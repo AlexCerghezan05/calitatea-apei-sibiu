@@ -75,6 +75,9 @@
 - **Who answers:** the repo owner
 - **Answer:**
 - **Recorded as:**
+- **Note:** pasul 12 (2026-12-15) a făcut capturile din `docs/design/screens/` cu Edge headless
+  pilotat prin Chrome DevTools Protocol, dintr-un script Node din afara repo-ului (fără
+  dependențe noi), la 1280 și 390 px; Q-012 înclină spre Playwright, care ar putea face același lucru.
 
 ## Q-005 · Where does it run, and how is it released?
 - **Status:** answered
