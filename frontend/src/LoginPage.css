@@ -1,0 +1,9 @@
+/* DS-cas-login, from docs/design/mocks/DS-cas-login.html: tokens only. */
+.login-main { display: grid; place-items: start center; padding: var(--space-8) var(--space-4); }
+.login-card {
+  width: 100%; max-width: 24rem; padding: var(--space-6);
+  background: var(--color-surface); border: 1px solid var(--color-divider);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+}
+.login-card h1 { font-size: var(--font-size-xl); line-height: var(--line-height-xl); margin: 0 0 var(--space-6); }
+.login-card .button { width: 100%; }

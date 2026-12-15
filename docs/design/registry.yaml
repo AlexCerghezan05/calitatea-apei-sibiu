@@ -5,8 +5,9 @@
 designs:
   - id: DS-cas-tokens
     kind: foundation
-    status: approved
+    status: implemented
     mock: docs/design/mocks/tokens.css
+    source: frontend/src/tokens.css
     notes: >-
       proposed tokens (Q-003): light default, dark optional; turquoise primary, never a status;
       status colors green/amber/red with light background + dark text of the same hue;
@@ -14,8 +15,10 @@ designs:
       checked in both themes. Approved 2026-12-12.
   - id: DS-cas-home
     kind: screen
-    status: approved
+    status: implemented
     mock: docs/design/mocks/DS-cas-home.html
+    source: frontend/src/HomePage.tsx, frontend/src/Header.tsx
+    screens: docs/design/screens/DS-cas-home.*.png
     states: >-
       visitor or logged in (never both; long email truncated with title); theme switch
       (icon-only, after the account actions, Q-016); with example data,
@@ -23,8 +26,10 @@ designs:
       screen above the list) and wide >= 60rem (map and list side by side); light, dark
   - id: DS-cas-login
     kind: screen
-    status: approved
+    status: implemented
     mock: docs/design/mocks/DS-cas-login.html
+    source: frontend/src/LoginPage.tsx, frontend/src/Header.tsx
+    screens: docs/design/screens/DS-cas-login.*.png
     states: >-
       default, loading, wrong credentials, too many attempts (minutes left), network error —
       one error at a time; theme switch alone in the top bar (Q-016); light, dark

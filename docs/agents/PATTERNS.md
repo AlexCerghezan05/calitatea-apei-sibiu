@@ -8,6 +8,7 @@
 ## Index
 - PATTERN-001 · Teste de integrare pe PostgreSQL real, prin variabilele de producție · candidate
 - PATTERN-002 · Matricea rol × rută într-un singur test parametrizat · candidate
+- PATTERN-003 · O rută nouă de frontend se servește și de server · candidate
 
 ---
 
@@ -32,3 +33,13 @@
   adaugă rândurile ei aici, ca regula de acces să fie verificată pentru toate rolurile.
 - **Example:** `src/test/java/ro/calitateaapei/SecurityMatrixIT.java`
 - **Seen in:** scaffold, pasul 9 (2026-12-12).
+
+## PATTERN-003 · O rută nouă de frontend se servește și de server
+- **Status:** candidate
+- **How:** fiecare cale a aplicației React în afară de `/` primește un `@GetMapping` în
+  `SpaController`, care face `forward:/index.html`, și un test în `SpaRoutesIT`. Fără ele,
+  calea merge doar la navigarea din aplicație, iar la reîncărcare sau dintr-un link dă 404.
+  Rutele `/api/**` nu trec pe aici.
+- **Example:** `src/main/java/ro/calitateaapei/web/SpaController.java`,
+  `src/test/java/ro/calitateaapei/SpaRoutesIT.java`, `frontend/src/App.tsx`
+- **Seen in:** scaffold, pasul 12 (2026-12-15).

@@ -98,8 +98,8 @@ them; a ticket with UI has a design subtask instead (team addon).
 ## Source
 - Design board: none yet (published from `mocks/`, never pulled)
 - Figma: none (regenerated on request)
-- Token source: `docs/design/mocks/tokens.css` (approved 2026-12-12, Q-003). In code from step 12
-  of the scaffold, as CSS custom properties with the same names.
+- Token source: `docs/design/mocks/tokens.css` (approved 2026-12-12, Q-003). In code:
+  `frontend/src/tokens.css`, the same CSS custom properties and shared components.
 
 ## Theme
 - Light is the default. Dark is chosen manually only, never from the system setting.

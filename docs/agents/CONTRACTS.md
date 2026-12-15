@@ -32,7 +32,7 @@
   - `GET /api/me` → 200 `{"email","role"}`; 401 fără login.
   - `GET /api/admin/ping` → 200 `{"status":"ok"}` pentru ADMIN; 403 pentru ABONAT; 401 fără login.
   - Rolul e `ABONAT` sau `ADMIN`, stabilit de server (D-005).
-- **Consumers:** `frontend/src/api.ts` (pasul 12 din scaffold, încă nescris).
+- **Consumers:** `frontend/src/api.ts`.
 - **Evidence:** planul scaffold-ului, aprobat de owner la 2026-12-10.
 
 ## Consumed
