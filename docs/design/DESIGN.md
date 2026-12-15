@@ -105,7 +105,12 @@ them; a ticket with UI has a design subtask instead (team addon).
 - Light is the default. Dark is chosen manually only, never from the system setting.
 - The choice is remembered in the browser (`localStorage`, key `cas-theme`): a display
   preference, not a session or a token (D-005 forbids tokens there, not preferences).
-- Where the theme switch sits on screen: Q-016 (the top bar holds only the account actions).
+- The theme switch (Q-016, 2026-12-15) is an icon-only button in the top bar, right after the
+  account actions („Intră în cont”, or the email + „Ieși din cont”); on the login screen it is
+  the only action. It shows the theme it switches to (moon in light, sun in dark) and its
+  `aria-label` names the action: „Comută la tema întunecată” / „Comută la tema luminoasă”.
+  Class `icon-button` in `tokens.css`: square, `--control-min-height` on each side (44 px),
+  primary border and icon, like `button-secondary`.
 
 ## Tokens
 > Approved by the owner on 2026-12-12 (Q-003). A change to a token is a PROPOSAL.

@@ -113,6 +113,7 @@ a { color: var(--color-primary); }
 }
 .brand { display: flex; align-items: center; gap: var(--space-2); min-width: 0; font-weight: var(--font-weight-semibold); color: var(--color-text); text-decoration: none; }
 .brand svg { color: var(--color-accent); flex: none; }
+.header-actions { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
 .account { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
 .account-email { color: var(--color-text-muted); font-size: var(--font-size-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 11rem; }
 
@@ -126,6 +127,13 @@ a { color: var(--color-primary); }
 .button-primary { background: var(--color-primary); color: var(--color-on-primary); }
 .button-secondary { background: transparent; color: var(--color-primary); }
 .button:hover { filter: brightness(1.08); }
+.icon-button {
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--control-min-height); height: var(--control-min-height); padding: 0;
+  border-radius: var(--radius-md); border: 1px solid var(--color-primary);
+  background: transparent; color: var(--color-primary); cursor: pointer; transition: filter var(--duration-fast);
+}
+.icon-button:hover { filter: brightness(1.08); }
 .button:disabled { opacity: 0.6; cursor: not-allowed; }
 
 .chip {

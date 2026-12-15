@@ -17,7 +17,8 @@ designs:
     status: approved
     mock: docs/design/mocks/DS-cas-home.html
     states: >-
-      visitor or logged in (never both; long email truncated with title); with example data,
+      visitor or logged in (never both; long email truncated with title); theme switch
+      (icon-only, after the account actions, Q-016); with example data,
       loading (skeleton), no bulletins yet, search without results; mobile (map ~1/3 of the
       screen above the list) and wide >= 60rem (map and list side by side); light, dark
   - id: DS-cas-login
@@ -26,4 +27,4 @@ designs:
     mock: docs/design/mocks/DS-cas-login.html
     states: >-
       default, loading, wrong credentials, too many attempts (minutes left), network error —
-      one error at a time; light, dark
+      one error at a time; theme switch alone in the top bar (Q-016); light, dark

@@ -24,7 +24,7 @@
 - Q-013 · Ce IP de client salvăm în spatele lui Caddy?
 - Q-014 · Ce setări au cookie-urile în producție?
 - Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
-- Q-016 · Unde stă pe ecran comutatorul light/dark?
+- Q-016 · Unde stă pe ecran comutatorul light/dark? · _answered_
 
 ---
 
@@ -162,10 +162,13 @@
 - **Note:** regula are nevoie doar de ultimele 15 minute; acum nu se șterge nimic.
 
 ## Q-016 · Unde stă pe ecran comutatorul light/dark?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** alegerea manuală a temei (DESIGN.md → Theme) în pasul 12.
 - **Who answers:** owner-ul
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-15) un buton doar cu iconiță (soare/lună), în bara de sus, lângă
+  acțiunile de cont, cu `aria-label`.
+- **Recorded as:** docs/design/DESIGN.md (Theme); machetele DS-cas-home și DS-cas-login;
+  `tokens.css` (`icon-button`)
+- **Confirmed:** 2026-12-15
 - **Note:** bara de sus are, prin decizia owner-ului, doar „Intră în cont” sau emailul +
   „Ieși din cont”; machetele comută tema doar din bara de comutare a machetei.

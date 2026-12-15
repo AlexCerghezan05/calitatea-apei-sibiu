@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DS-cas-login · Intră în cont (mock, draft)</title>
+<title>DS-cas-login · Intră în cont (mock)</title>
 <link rel="stylesheet" href="tokens.css">
 <style>
   /* Screen layout for DS-cas-login: tokens only. */
@@ -22,10 +22,12 @@
   <symbol id="i-drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.7c-.3 0-.5.1-.7.3C9.6 5 5 10.6 5 14.6A7 7 0 0 0 19 14.6c0-4-4.6-9.6-6.3-11.6a1 1 0 0 0-.7-.3Z"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1 5h2v7h-2V7Zm0 9h2v2h-2v-2Z"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm1 3h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM11 1h2v3h-2V1Zm0 19h2v3h-2v-3ZM1 11h3v2H1v-2Zm19 0h3v2h-3v-2ZM4.2 5.6l1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1Zm12.1 12.1 1.4-1.4 2.1 2.1-1.4 1.4-2.1-2.1ZM18.4 4.2l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1ZM6.3 16.3l1.4 1.4-2.1 2.1-1.4-1.4 2.1-2.1Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M14.5 2.5a1 1 0 0 1 .9 1.4A7.5 7.5 0 0 0 20.1 14a1 1 0 0 1 1.4.9A10 10 0 1 1 14.5 2.5Zm-2 2.2a8 8 0 1 0 6.8 11.2A9.5 9.5 0 0 1 12.5 4.7Z"/></symbol>
 </svg>
 
 <div class="mock-bar" role="toolbar" aria-label="Controale machetă">
-  <strong>Machetă DS-cas-login · draft</strong>
+  <strong>Machetă DS-cas-login · approved</strong>
   <span class="group"><button type="button" data-set="theme:light">Light</button><button type="button" data-set="theme:dark">Dark</button></span>
   <span class="group">
     <button type="button" data-set="state:default">Implicit</button>
@@ -38,6 +40,11 @@
 
 <header class="header">
   <a class="brand" href="DS-cas-home.html"><svg width="24" height="24" aria-hidden="true"><use href="#i-drop"/></svg><span>Calitatea apei · Sibiu</span></a>
+  <div class="header-actions">
+    <button class="icon-button" type="button" id="theme-toggle" aria-label="Comută la tema întunecată">
+      <svg width="24" height="24" aria-hidden="true"><use href="#i-moon"/></svg>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -79,8 +86,21 @@
   const params = new URLSearchParams(location.search);
   const view = { theme: params.get('theme') || localStorage.getItem('cas-theme') || 'light', state: params.get('state') || 'default' };
   const submit = document.querySelector('button[type=submit]');
+  // Theme switch in the top bar (Q-016): icon only, shows the theme it switches to.
+  const toggle = document.getElementById('theme-toggle');
+  function renderToggle() {
+    const dark = view.theme === 'dark';
+    toggle.setAttribute('aria-label', dark ? 'Comută la tema luminoasă' : 'Comută la tema întunecată');
+    toggle.querySelector('use').setAttribute('href', dark ? '#i-sun' : '#i-moon');
+  }
+  toggle.addEventListener('click', () => {
+    view.theme = view.theme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('cas-theme', view.theme); // display preference only
+    render();
+  });
   function render() {
     root.dataset.theme = view.theme;
+    renderToggle();
     document.querySelectorAll('[data-error]').forEach(el => { el.hidden = el.dataset.error !== view.state; });
     const loading = view.state === 'loading';
     submit.disabled = loading;
