@@ -7,7 +7,7 @@ import org.springframework.test.context.DynamicPropertySource;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /**
- * Base for integration tests: one real PostgreSQL 16 for the whole run (D-001). The app reads it
+ * Base for integration tests: one real PostgreSQL 16 for the whole run (D-008). The app reads it
  * through the same DB_* variables as in production, so the required-settings check runs too.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)

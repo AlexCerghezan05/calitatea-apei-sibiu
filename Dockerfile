@@ -1,4 +1,4 @@
-# Build: the Maven build also builds frontend/ (D-001).
+# Build: the Maven build also builds frontend/ (D-008).
 FROM eclipse-temurin:21-jdk AS build
 WORKDIR /src
 COPY .mvn .mvn

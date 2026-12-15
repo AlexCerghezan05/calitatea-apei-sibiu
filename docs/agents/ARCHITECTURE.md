@@ -7,7 +7,7 @@
 
 ## Overview
 No code yet. Planned: one Spring Boot service that imports the Apă-Canal Sibiu bulletins
-into PostgreSQL and serves the React app and its API (D-001, D-002, D-004). The first
+into PostgreSQL and serves the React app and its API (D-008, D-002, D-004). The first
 structural plan fills this page.
 
 ## Parts
@@ -29,7 +29,7 @@ None yet.
 ## Build, deploy, runtime
 Planned: Maven builds one jar with the frontend inside; GitHub Actions builds the image,
 publishes it to ghcr.io and deploys it to an Azure VM behind Caddy on every merge to
-`main` (D-001, D-003; details Q-007). See AGENTS.md sections 2 and 5.
+`main` (D-008, D-003; details Q-007). See AGENTS.md sections 2 and 5.
 
 ## Boundaries
 None yet.

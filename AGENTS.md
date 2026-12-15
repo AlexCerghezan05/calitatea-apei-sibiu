@@ -82,9 +82,9 @@ A web app for drinking-water quality by locality in Sibiu county, with email ale
 bulletins of Apă-Canal Sibiu (D-002, C-001). No code yet.
 
 ## 2. Stack and commands
-Java 21 + Spring Boot 3 (Maven), PostgreSQL 16 + Flyway, React + TypeScript (Vite, npm)
+Java 21 + Spring Boot 4.1 (Maven), PostgreSQL 16 + Flyway, React + TypeScript (Vite, npm)
 in `frontend/`, one service; Docker Compose locally; JUnit + Testcontainers; CI on
-GitHub Actions (D-001).
+GitHub Actions (D-008).
 
 ```bash
 # planned — not run yet: the scaffold runs each command and removes this marker
@@ -104,7 +104,7 @@ GitHub Actions (D-001).
 Run each command once before you remove the marker.
 
 ## 3. Layout
-- Planned (D-001): the Maven project at the root (`pom.xml`, `src/`), the React app in
+- Planned (D-008): the Maven project at the root (`pom.xml`, `src/`), the React app in
   `frontend/`.
 - `docs/agents/` — the knowledge ledger and the people's guide (`README.md`).
 - `docs/design/` — design guardrails, registry, mocks and screenshots.

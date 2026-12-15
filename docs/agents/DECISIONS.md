@@ -7,38 +7,16 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- D-001 · Stack, layout and checks
 - D-002 · Data source: Apă-Canal Sibiu only
 - D-003 · Hosting and release
 - D-004 · Import rules
 - D-005 · Autentificare: sesiune în cookie, BCrypt, CSRF
 - D-006 · Rate limit la login, ținut în baza de date
 - D-007 · Configurație: fără valori de rezervă, conturi de test din variabile
-- D-008 · Stack, layout și verificări (Spring Boot 4.1) · _proposed_
-- D-009 · TypeScript 6.0.x în frontend · _proposed_
+- D-008 · Stack, layout și verificări (Spring Boot 4.1)
+- D-009 · TypeScript 6.0.x în frontend
 
 ---
-
-## D-001 · Stack, layout and checks
-- **Status:** approved
-- **Rule:**
-  - Backend: Java 21 + Spring Boot 3, built with Maven through the wrapper (`./mvnw`,
-    `mvnw.cmd` on Windows). The Maven project lives at the repo root (`pom.xml`, `src/`).
-  - Database: PostgreSQL 16. The schema changes only through Flyway migrations.
-  - Frontend: React + TypeScript (Vite) in `frontend/`, with npm. Maven builds it
-    (frontend-maven-plugin) and Spring Boot serves it: one service, one jar, one image.
-  - Local: Docker Compose (app + Postgres).
-  - Tests: JUnit 5 + Testcontainers against a real PostgreSQL 16 (no in-memory database).
-  - Checks: Spotless (google-java-format) for Java; ESLint and `tsc --noEmit` for the
-    frontend; vulnerable dependencies with `npm audit --omit=dev` and OSV-Scanner
-    (google/osv-scanner) on `pom.xml` and `frontend/package-lock.json`, which needs no API
-    key and no secret. All of them run in CI.
-  - CI: GitHub Actions.
-- **Why:** the stack of the owner's previous project (Q-002). The course (Lab 2) requires a
-  linter in CI.
-- **Evidence:** the owner's answer to Q-002 and the plan review, 2026-12-10: Spotless over
-  Checkstyle, and OSV-Scanner instead of OWASP dependency-check, chosen by the owner.
-- **Confirmed:** 2026-12-10
 
 ## D-002 · Data source: Apă-Canal Sibiu only
 - **Status:** approved
@@ -130,18 +108,19 @@
   (fără profil activ aplicația refuză să pornească; testele au profilul lor).
 
 ## D-008 · Stack, layout și verificări (Spring Boot 4.1)
-- **Status:** proposed
+- **Status:** approved
 - **Rule:** D-001, cu Spring Boot **4.1.x** (4.1.3 azi) în loc de 3, și cu versiunile
   compatibile: springdoc-openapi 3.1.x (construit pe Boot 4.1; 3.2.x e pe Boot 4.2),
   Spring Session 4.1, Testcontainers 2.x, Flyway 12. Restul lui D-001 rămâne neschimbat.
-  După aprobare: D-001 → superseded-by D-008.
 - **Why:** suportul OSS pentru Spring Boot 3.5 s-a încheiat la 30.06.2026; pentru 4.1 ține
   până în iulie 2027. Cu o versiune fără suport, OSV-Scanner ar raporta CVE-uri fără remediere.
 - **Evidence:** owner-ul a marcat D-001 ca „outdated” la revizuirea planului, 2026-12-10, și
   a cerut Boot 4.1.x. Build-ul din 2026-12-10 merge pe 4.1.3 (`pom.xml`).
+  Aprobat de owner la 2026-12-15 (D-001 → superseded-by D-008).
+- **Confirmed:** 2026-12-15
 
 ## D-009 · TypeScript 6.0.x în frontend
-- **Status:** proposed
+- **Status:** approved
 - **Rule:** TypeScript rămâne pe 6.0.x (`~6.0.3` în `frontend/package.json`) cât timp
   typescript-eslint nu suportă versiuni mai noi. Un upgrade cere întâi un typescript-eslint
   care îl acceptă.
@@ -149,3 +128,5 @@
   (D-001). Șablonul Vite vine cu TypeScript 7 și oxlint, care ar încălca D-001.
 - **Evidence:** `npm view typescript-eslint peerDependencies`, 2026-12-10; owner-ul a fost de
   acord la 2026-12-12 („notează-l ca PROPOSAL”).
+  Aprobat de owner la 2026-12-15.
+- **Confirmed:** 2026-12-15
