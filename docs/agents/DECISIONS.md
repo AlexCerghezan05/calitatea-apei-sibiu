@@ -81,10 +81,12 @@
   - IP-ul se salvează, dar nu se blochează după el: în spatele lui Caddy ar cere încredere
     în `X-Forwarded-For` (Q-013).
   - Fereastra se măsoară cu ceasul bazei de date (`now()`).
-  - Regula numără eșecurile din fereastră; un login reușit nu le șterge pe cele anterioare
-    (citirea literală a regulii; de confirmat).
+  - Un login reușit resetează numărătoarea pentru acel email: se numără doar eșecurile de
+    după ultimul login reușit.
 - **Why:** protecție la ghicirea parolelor; cerința owner-ului.
-- **Evidence:** răspunsul owner-ului la întrebarea 3 din planul scaffold-ului, 2026-12-10.
+- **Evidence:** răspunsul owner-ului la întrebarea 3 din planul scaffold-ului, 2026-12-10;
+  resetarea la login reușit, decizia owner-ului din 2026-12-15.
+- **Confirmed:** 2026-12-15
 
 ## D-007 · Configurație: fără valori de rezervă, conturi de test din variabile
 - **Status:** approved

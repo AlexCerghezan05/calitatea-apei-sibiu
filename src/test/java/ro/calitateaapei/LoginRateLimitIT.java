@@ -42,6 +42,19 @@ class LoginRateLimitIT extends IntegrationTest {
   }
 
   @Test
+  void aSuccessfulLoginResetsTheFailureCount() {
+    TestUser user = TestUsers.create(jdbc, "ABONAT");
+    for (int i = 0; i < 4; i++) {
+      assertThat(login(user.email(), "gresita").statusCode()).isEqualTo(401);
+    }
+    assertThat(login(user.email(), user.password()).statusCode()).isEqualTo(200);
+
+    assertThat(login(user.email(), "gresita").statusCode()).isEqualTo(401);
+
+    assertThat(login(user.email(), user.password()).statusCode()).isEqualTo(200);
+  }
+
+  @Test
   void failuresOlderThan15MinutesDoNotCount() {
     TestUser user = TestUsers.create(jdbc, "ABONAT");
     insertFailures(user.email(), 5, "16 minutes");

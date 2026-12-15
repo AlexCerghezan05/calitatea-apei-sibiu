@@ -6,7 +6,8 @@ import org.springframework.stereotype.Component;
 
 /**
  * D-006: 5 failed logins for one normalized email within 15 minutes block that email until the
- * oldest counted failure leaves the window. State lives in PostgreSQL and time is the database's.
+ * oldest counted failure leaves the window. A successful login resets the count: only failures
+ * after the email's last success are counted. State lives in PostgreSQL and time is the database's.
  */
 @Component
 public class LoginRateLimiter {
@@ -26,11 +27,13 @@ public class LoginRateLimiter {
             from (select attempted_at from login_attempts
                   where email = ? and not succeeded
                     and attempted_at > now() - interval '15 minutes'
+                    and id > coalesce((select max(id) from login_attempts
+                                       where email = ? and succeeded), 0)
                   order by attempted_at desc
                   limit 5) recent
             having count(*) >= 5
             """)
-        .param(email)
+        .params(email, email)
         .query(Integer.class)
         .optional();
   }
