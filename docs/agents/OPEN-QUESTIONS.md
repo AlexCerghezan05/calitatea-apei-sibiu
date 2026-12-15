@@ -25,6 +25,9 @@
 - Q-014 · Ce setări au cookie-urile în producție?
 - Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
 - Q-016 · Unde stă pe ecran comutatorul light/dark? · _answered_
+- Q-017 · Pe ce port rulează aplicația în dev, când 8080 e ocupat? · _answered_
+- Q-018 · Ce mesaj arată login-ul la o eroare de server sau la un răspuns neașteptat? · _answered_
+- Q-019 · Pe ce teme împărțim OPEN-QUESTIONS.md? · _answered_
 
 ---
 
@@ -175,3 +178,50 @@
 - **Confirmed:** 2026-12-15
 - **Note:** bara de sus are, prin decizia owner-ului, doar „Intră în cont” sau emailul +
   „Ieși din cont”; machetele comută tema doar din bara de comutare a machetei.
+
+## Q-017 · Pe ce port rulează aplicația în dev, când 8080 e ocupat?
+- **Status:** answered
+- **Blocks:** modul dev din AGENTS.md §2 (proxy-ul Vite `/api` → `localhost:8080`); `docker compose up` pe mașinile unde 8080 e ocupat.
+- **Who answers:** owner-ul
+- **Answer:** (2026-12-15) aprobat: `APP_PORT`, implicit 8081 în dev; nu e secret și nu e obligatorie, deci D-007 nu se aplică. În container și în producție aplicația rămâne pe 8080.
+- **Recorded as:** de implementat (planificat pentru 2026-12-16)
+- **Note:** pe mașina owner-ului, `ApplicationWebServer` (alt program, nu din proiect) ascultă pe 8080.
+  Pe 2026-12-15, cu containerul oprit, `localhost:8080` a răspuns cu pagina lui de 404, iar proxy-ul
+  Vite a ajuns acolo; `spring-boot:run` pe 8081 a mers.
+- **Proposed answer:** în dev, aplicația pe **8081**, configurabil dintr-o singură variabilă
+  opțională din `.env`, `APP_PORT`: Spring Boot citește `SERVER_PORT` (setat din `APP_PORT`) la
+  `spring-boot:run`, compose publică `${APP_PORT}:8080`, iar `vite.config.ts` ia ținta proxy-ului din
+  aceeași variabilă. În container aplicația rămâne pe 8080; producția nu se schimbă. De confirmat:
+  dacă 8081 poate fi valoare implicită (D-007 interzice valori de rezervă doar pentru setările
+  obligatorii) sau dacă `APP_PORT` devine obligatorie în `.env.example`.
+- **Confirmed:** 2026-12-15
+
+## Q-018 · Ce mesaj arată login-ul la o eroare de server sau la un răspuns neașteptat?
+- **Status:** answered
+- **Blocks:** DS-cas-login (o stare nouă în machetă, apoi în `LoginPage.tsx`).
+- **Who answers:** owner-ul
+- **Answer:** (2026-12-15) aprobat: două mesaje separate (rețea / server) și o singură reîncercare la 403 CSRF. Ordinea: întâi starea nouă în macheta DS-cas-login, confirmată de owner, apoi codul cu test.
+- **Recorded as:** de implementat (planificat pentru 2026-12-16)
+- **Note:** acum orice răspuns în afară de 200, 401 și 429 (de ex. 500, 403 la CSRF, 400) arată
+  „Nu am putut contacta serverul. Verifică conexiunea și încearcă din nou.”, care e fals când
+  serverul a răspuns (`frontend/src/api.ts`, rezultatul `failed`).
+- **Proposed answer:** două stări separate. Eroare de rețea (`fetch` eșuează): mesajul de acum.
+  Server care răspunde cu 5xx sau ceva neașteptat: „A apărut o problemă la server. Încearcă din nou
+  peste câteva minute.”, cu aceeași iconiță de alertă. La 403 (token CSRF expirat), `api.ts` cere
+  un token nou și reîncearcă o singură dată înainte să arate mesajul. Macheta DS-cas-login primește
+  starea nouă și se aprobă înainte de cod.
+- **Confirmed:** 2026-12-15
+
+## Q-019 · Pe ce teme împărțim OPEN-QUESTIONS.md?
+- **Status:** answered
+- **Blocks:** nimic urgent; lint-ul avertizează (peste 150 de linii) la fiecare rulare.
+- **Who answers:** owner-ul
+- **Answer:** (2026-12-15) aprobat: cele cinci fișiere din `docs/agents/questions/` de mai jos, cu indexul în OPEN-QUESTIONS.md.
+- **Recorded as:** de implementat (planificat pentru 2026-12-16)
+- **Proposed answer:** fișiere în `docs/agents/questions/`, iar `OPEN-QUESTIONS.md` păstrează doar
+  indexul pe teme (lint-ul `--fix` îl reface): `scope-and-data.md` (Q-001, Q-002, Q-006, Q-008,
+  Q-009, Q-011), `deploy-and-ops.md` (Q-005, Q-007, Q-013, Q-014, Q-015), `design-and-frontend.md`
+  (Q-003, Q-004, Q-012, Q-016, Q-018), `dev-env.md` (Q-017, Q-019), `alerts.md` (Q-010). Aceeași
+  împărțire, mai târziu, pentru DECISIONS.md, care e și el aproape de limită.
+- **Confirmed:** 2026-12-15
+
