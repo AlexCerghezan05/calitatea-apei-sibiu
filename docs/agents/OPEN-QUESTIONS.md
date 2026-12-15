@@ -11,7 +11,7 @@
 ## Index
 - Q-001 · What does the app do, for whom, and where does its data come from? · _answered_
 - Q-002 · Which stack, and which install, build, run, test and lint commands? · _answered_
-- Q-003 · What are the design tokens (colors, type, spacing, themes)?
+- Q-003 · What are the design tokens (colors, type, spacing, themes)? · _answered_
 - Q-004 · How do we screenshot this app?
 - Q-005 · Where does it run, and how is it released? · _answered_
 - Q-006 · What is the age threshold for „date vechi”, and how is a single exceedance treated versus a repeated one?
@@ -20,6 +20,11 @@
 - Q-009 · How often does the scheduled import run?
 - Q-010 · Which service sends the alert emails?
 - Q-011 · Are the Brașov county localities in the app?
+- Q-012 · Cu ce rulăm testele de frontend și E2E?
+- Q-013 · Ce IP de client salvăm în spatele lui Caddy?
+- Q-014 · Ce setări au cookie-urile în producție?
+- Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
+- Q-016 · Unde stă pe ecran comutatorul light/dark? · _answered_
 
 ---
 
@@ -53,11 +58,16 @@
 - **Confirmed:** 2026-12-10
 
 ## Q-003 · What are the design tokens (colors, type, spacing, themes)?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** docs/design/DESIGN.md token tables; the first screen mock.
 - **Who answers:** the repo owner (or the designer)
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-12) Tokenurile din `docs/design/mocks/tokens.css`: light implicit, dark
+  doar manual, alegerea ținută în `localStorage`; primary turcoaz `#007A85` (contrast), plus un
+  accent decorativ `#14B8C4` doar fără text (picătura din logo, margini, fundalul hărții);
+  statusuri verde / chihlimbar / roșu, fundal deschis + text închis, niciodată turcoaz; font de
+  sistem cu cifre de lățime egală. Machetele DS-cas-home și DS-cas-login confirmate.
+- **Recorded as:** docs/design/DESIGN.md (Theme, Tokens), docs/design/registry.yaml
+- **Confirmed:** 2026-12-12
 
 ## Q-004 · How do we screenshot this app?
 - **Status:** open
@@ -65,6 +75,9 @@
 - **Who answers:** the repo owner
 - **Answer:**
 - **Recorded as:**
+- **Note:** pasul 12 (2026-12-15) a făcut capturile din `docs/design/screens/` cu Edge headless
+  pilotat prin Chrome DevTools Protocol, dintr-un script Node din afara repo-ului (fără
+  dependențe noi), la 1280 și 390 px; Q-012 înclină spre Playwright, care ar putea face același lucru.
 
 ## Q-005 · Where does it run, and how is it released?
 - **Status:** answered
@@ -117,3 +130,48 @@
 - **Who answers:** the repo owner
 - **Answer:**
 - **Recorded as:**
+
+## Q-012 · Cu ce rulăm testele de frontend și E2E?
+- **Status:** open
+- **Blocks:** testele automate pentru paginile din `frontend/`; testele E2E cerute de Lab 2 în CI.
+- **Who answers:** owner-ul
+- **Answer:**
+- **Recorded as:**
+- **Note:** owner-ul înclină spre Playwright (2026-12-10), care ar acoperi și screenshot-urile (Q-004).
+
+## Q-013 · Ce IP de client salvăm în spatele lui Caddy?
+- **Status:** open
+- **Blocks:** coloana `ip` din `login_attempts` (D-006); orice regulă după IP.
+- **Who answers:** owner-ul, odată cu detaliile de deploy (Q-007)
+- **Answer:**
+- **Recorded as:**
+- **Note:** fără încredere în `X-Forwarded-For`, aplicația vede IP-ul lui Caddy.
+
+## Q-014 · Ce setări au cookie-urile în producție?
+- **Status:** open
+- **Blocks:** cookie-urile `SESSION` și `XSRF-TOKEN` în producție (D-005).
+- **Who answers:** owner-ul, odată cu domeniul (Q-007)
+- **Answer:**
+- **Recorded as:**
+- **Note:** prefixul `__Host-`, `Domain`, și `server.forward-headers-strategy`, ca
+  `XSRF-TOKEN` să primească `Secure` în spatele lui Caddy (îl pune doar pe cereri HTTPS).
+
+## Q-015 · Cât păstrăm încercările de login (email și IP) și cine le șterge?
+- **Status:** open
+- **Blocks:** curățarea tabelei `login_attempts` (D-006); date personale.
+- **Who answers:** owner-ul
+- **Answer:**
+- **Recorded as:**
+- **Note:** regula are nevoie doar de ultimele 15 minute; acum nu se șterge nimic.
+
+## Q-016 · Unde stă pe ecran comutatorul light/dark?
+- **Status:** answered
+- **Blocks:** alegerea manuală a temei (DESIGN.md → Theme) în pasul 12.
+- **Who answers:** owner-ul
+- **Answer:** (2026-12-15) un buton doar cu iconiță (soare/lună), în bara de sus, lângă
+  acțiunile de cont, cu `aria-label`.
+- **Recorded as:** docs/design/DESIGN.md (Theme); machetele DS-cas-home și DS-cas-login;
+  `tokens.css` (`icon-button`)
+- **Confirmed:** 2026-12-15
+- **Note:** bara de sus are, prin decizia owner-ului, doar „Intră în cont” sau emailul +
+  „Ieși din cont”; machetele comută tema doar din bara de comutare a machetei.

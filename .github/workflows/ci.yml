@@ -1,0 +1,58 @@
+# CI (D-008): every check in one job; any failing step fails the job.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Java 21 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Node (same version as pom.xml)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.15.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci --prefix frontend
+
+      - name: Spotless check
+        run: ./mvnw -B spotless:check
+
+      - name: ESLint
+        run: npm run lint --prefix frontend
+
+      - name: tsc --noEmit
+        working-directory: frontend
+        run: npx tsc -b --noEmit
+
+      - name: Build and test (frontend included, Testcontainers)
+        run: ./mvnw -B verify
+
+      - name: npm audit
+        run: npm audit --omit=dev --prefix frontend
+
+      - name: OSV-Scanner
+        uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=pom.xml
+            --lockfile=frontend/package-lock.json
+
+      - name: Ledger lint
+        run: python3 docs/agents/tools/ledger-lint.py
