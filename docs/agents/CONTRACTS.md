@@ -43,10 +43,21 @@
 - **Status:** approved
 - **Interface:**
   - Page: https://www.apacansb.ro/clienti/calitatea-apei/, section „Monitorizare operațională”.
-  - Content: about 120 PDF bulletins, for Sibiu, Avrig, Cisnădie, Șelimbăr, Făgăraș,
-    communes of Sibiu county and a few of Brașov county.
-  - Format: PDF. Layout, text versus scan, and field names: not analysed yet.
-  - Publication frequency: unknown; the site states none.
-  - No API, no notice of change: the page and the PDFs can change without warning.
-- **Evidence:** the owner's answer to Q-001, 2026-12-10; the source named in D-002.
-- **Confirmed:** 2026-12-10
+  - Content (2026-12-28): 123 PDF bulletins, for Sibiu, Avrig, Cisnădie, Șelimbăr, localities of
+    Sibiu county (103 together) and of Brașov county, Făgăraș included (20). The page also links
+    2 organisation charts (`ORG-*.pdf`), which are not bulletins.
+  - Format: in the 10 analysed, text PDFs made with Word, not scans, 1–2 pages. The table title
+    holds the sampling point and the sampling date (`DD.MM.YYYY`). Columns: number, test name,
+    value, unit, admitted value. Some have a second table, from the CRSP Cluj-Napoca laboratory.
+    Details, value formats and known problems: `DATA.md`.
+  - No coordinates. The legal limit is printed in each table; some limits are text.
+  - Do not rely on: the file name, the date in the URL, the row number, a fixed title layout.
+  - The page probably keeps one bulletin per sampling point, so older ones are lost to us unless
+    imported. A bulletin can be republished later for the same sampling date, with more results.
+  - Publication frequency: the site states none. Uploads exist for every month from February to
+    December 2026; the page was last modified on 2026-12-17.
+  - No API, no notice of change: the page and the PDFs can change without warning. The server sends
+    `Last-Modified` and `ETag` for PDFs and answers 304 to `If-Modified-Since`.
+  - The original PDFs carry a person's name in the `Author` metadata: never store it.
+- **Evidence:** the owner's answer to Q-001, 2026-12-10; the source named in D-002; the analysis of
+  10 bulletins and of the page, 2026-12-28 (`DATA.md`, `SOURCES.md`).
