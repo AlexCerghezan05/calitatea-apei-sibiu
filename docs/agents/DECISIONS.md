@@ -120,7 +120,8 @@
 - **Evidence:** owner-ul a marcat D-001 ca „outdated” la revizuirea planului, 2026-12-10, și
   a cerut Boot 4.1.x. Build-ul din 2026-12-10 merge pe 4.1.3 (`pom.xml`).
   Aprobat de owner la 2026-12-15 (D-001 → superseded-by D-008).
-- **Confirmed:** 2026-12-15
+  2026-12-28: 4.1.3 → 4.1.4 (commit 824e7ff), pentru CVE-2026-118028 (GHSA-hjgg-fgrg-v37h):
+  Tomcat 11.0.27 → 11.0.30.
 
 ## D-009 · TypeScript 6.0.x în frontend
 - **Status:** approved
