@@ -17,9 +17,9 @@
 - D-009 · TypeScript 6.0.x în frontend
 - D-010 · Dependabot pentru Maven, npm și GitHub Actions
 - D-011 · Branch-ul `main` e protejat printr-un ruleset GitHub
-- D-012 · Coordonatele punctelor de prelevare: geocodare o singură dată, cu Nominatim · _proposed_
-- D-013 · Valorile limită au perioadă de valabilitate și articol de lege · _proposed_
-- D-014 · Același titlu în PDF înseamnă același punct de prelevare · _proposed_
+- D-012 · Coordonatele punctelor de prelevare: geocodare o singură dată, cu Nominatim
+- D-013 · Valorile limită au perioadă de valabilitate și articol de lege
+- D-014 · Același titlu în PDF înseamnă același punct de prelevare
 
 ---
 
@@ -175,7 +175,7 @@
 - **Confirmed:** 2026-12-28
 
 ## D-012 · Coordonatele punctelor de prelevare: geocodare o singură dată, cu Nominatim
-- **Status:** proposed
+- **Status:** approved
 - **Rule:**
   - Fiecare punct de prelevare se geocodează o singură dată cu Nominatim (OpenStreetMap), în
     limitele politicii https://operations.osmfoundation.org/policies/nominatim/: cel mult o cerere
@@ -183,10 +183,11 @@
   - Rezultatele se verifică manual și se păstrează în repo. Importul nu apelează Nominatim.
   - Harta arată vizibil atribuirea OpenStreetMap.
 - **Why:** PDF-urile nu conțin coordonate, doar localitatea și de obicei strada (`DATA.md`).
-- **Evidence:** răspunsul owner-ului la Q-008, 2026-12-28.
+- **Evidence:** răspunsul owner-ului la Q-008, 2026-12-28; aprobată de owner în aceeași zi.
+- **Confirmed:** 2026-12-28
 
 ## D-013 · Valorile limită au perioadă de valabilitate și articol de lege
-- **Status:** proposed
+- **Status:** approved
 - **Rule:**
   - În dicționarul de parametri (D-004), fiecare valoare limită are perioada de valabilitate
     (de la / până la) și articolul de lege citat.
@@ -194,14 +195,16 @@
   - Limita scrisă în PDF se păstrează doar ca informație; nu decide o depășire.
 - **Why:** legea schimbă unele limite la date fixe (plumb, crom), iar limita din buletin poate să
   difere de lege (`SOURCES.md`). Plumbul are din 2026 două valori după loc: Q-022.
-- **Evidence:** răspunsul owner-ului la Q-020, 2026-12-28.
+- **Evidence:** răspunsul owner-ului la Q-020, 2026-12-28; aprobată de owner în aceeași zi.
+- **Confirmed:** 2026-12-28
 
 ## D-014 · Același titlu în PDF înseamnă același punct de prelevare
-- **Status:** proposed
+- **Status:** approved
 - **Rule:**
   - Dacă titlul și locul de prelevare din două PDF-uri sunt identice (fără data prelevării), e
     același punct de prelevare cu două buletine, care formează istoricul.
   - Denumirea punctului de pe site devine alias al lui.
 - **Why:** pagina poate avea două linkuri pentru același punct: „Str. Șaguna” și „Str. Andrei Șaguna”
   au ambele titlul „Sibiu, str. A. Șaguna” (`DATA.md`).
-- **Evidence:** răspunsul owner-ului la Q-021, 2026-12-28.
+- **Evidence:** răspunsul owner-ului la Q-021, 2026-12-28; aprobată de owner în aceeași zi.
+- **Confirmed:** 2026-12-28

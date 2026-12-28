@@ -51,7 +51,7 @@
 - **Answer:** (2026-12-28) Yes: geocoded once with Nominatim, within its policy (at most 1 request per
   second, own User-Agent), results kept in the repo and checked by hand, with the OpenStreetMap
   attribution visible on the map.
-- **Recorded as:** D-012 (proposed)
+- **Recorded as:** D-012
 - **Confirmed:** 2026-12-28
 
 ## Q-009 · How often does the scheduled import run?
@@ -96,7 +96,7 @@
   article of law. A sample is compared with the limit valid on its sampling date. The limit printed
   in the PDF is kept only as information. For lead, which of the two values in force since
   1 January 2026 applies to our samples: Q-022.
-- **Recorded as:** D-013 (proposed); SOURCES.md
+- **Recorded as:** D-013; SOURCES.md
 - **Confirmed:** 2026-12-28
 
 ## Q-021 · When are two links on the page the same punct de prelevare?
@@ -107,7 +107,7 @@
   titled „Sibiu, str. A. Șaguna”. Titles have no fixed layout (`DATA.md`).
 - **Answer:** (2026-12-28) If the title and the sampling place in the PDF are identical, it is the same
   punct de prelevare with two bulletins (history); the name on the site becomes an alias.
-- **Recorded as:** D-014 (proposed)
+- **Recorded as:** D-014
 - **Confirmed:** 2026-12-28
 
 ## Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l?
