@@ -5,7 +5,8 @@
 - **Blocks:** modul dev din AGENTS.md §2 (proxy-ul Vite `/api` → `localhost:8080`); `docker compose up` pe mașinile unde 8080 e ocupat.
 - **Who answers:** owner-ul
 - **Answer:** (2026-12-15) aprobat: `APP_PORT`, implicit 8081 în dev; nu e secret și nu e obligatorie, deci D-007 nu se aplică. În container și în producție aplicația rămâne pe 8080.
-- **Recorded as:** de implementat (planificat pentru 2026-12-16)
+- **Recorded as:** `docker-compose.yml`, `frontend/vite.config.ts`, `.env.example`, AGENTS.md secțiunea 2,
+  `docs/agents/ARCHITECTURE.md` (Configuration)
 - **Note:** pe mașina owner-ului, `ApplicationWebServer` (alt program, nu din proiect) ascultă pe 8080.
   Pe 2026-12-15, cu containerul oprit, `localhost:8080` a răspuns cu pagina lui de 404, iar proxy-ul
   Vite a ajuns acolo; `spring-boot:run` pe 8081 a mers.
@@ -15,7 +16,7 @@
   aceeași variabilă. În container aplicația rămâne pe 8080; producția nu se schimbă. De confirmat:
   dacă 8081 poate fi valoare implicită (D-007 interzice valori de rezervă doar pentru setările
   obligatorii) sau dacă `APP_PORT` devine obligatorie în `.env.example`.
-- **Confirmed:** 2026-12-15
+- **Confirmed:** 2026-12-28
 
 ## Q-019 · Pe ce teme împărțim OPEN-QUESTIONS.md?
 - **Status:** answered

@@ -108,6 +108,7 @@
   câte un cont de test pentru fiecare rol și în producție.
 - **Evidence:** răspunsurile owner-ului la întrebarea 5, 2026-12-10, și la punctul 4, 2026-12-12
   (fără profil activ aplicația refuză să pornească; testele au profilul lor).
+- **Confirmed:** 2026-12-28
 
 ## D-008 · Stack, layout și verificări (Spring Boot 4.1)
 - **Status:** approved

@@ -37,7 +37,7 @@ services:
       SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:?set in .env}
       SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set in .env}
     ports:
-      - "8080:8080"
+      - "${APP_PORT:-8081}:8080"   # Q-017
 
 volumes:
   db-data:

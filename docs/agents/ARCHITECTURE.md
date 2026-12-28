@@ -49,6 +49,7 @@ JDBC session.
 | `SEED_ABONAT_EMAIL`, `SEED_ADMIN_EMAIL` | `.env` / environment | `AccountSeed` | `dev` and `prod` |
 | `SEED_ABONAT_PASSWORD`, `SEED_ADMIN_PASSWORD` | `.env` | `AccountSeed` | `dev` only, plain, hashed at start |
 | `SEED_ABONAT_PASSWORD_HASH`, `SEED_ADMIN_PASSWORD_HASH` | environment | `AccountSeed` | `prod` only, BCrypt hashes |
+| `APP_PORT` | `.env`, optional | `docker-compose.yml`, `frontend/vite.config.ts`, the dev run command (AGENTS.md section 2) | the app's port on the host in dev, 8081 when not set; 8080 in the container (Q-017) |
 | `POSTGRES_DB` | `.env` | `docker-compose.yml` | database name for the local `db` service |
 <!-- names only, never values -->
 
@@ -56,7 +57,7 @@ JDBC session.
 Maven builds the frontend (frontend-maven-plugin, Node from `pom.xml`) into
 `target/classes/static`, then one jar. The `Dockerfile` builds that jar and runs it on
 `eclipse-temurin:21-jre` as a non-root user. Locally, `docker compose up --build` runs the app
-(:8080, profile `dev`), `postgres:16` and Mailpit. CI (`.github/workflows/ci.yml`) runs Spotless,
+(:8081 on the host, `APP_PORT`; profile `dev`), `postgres:16` and Mailpit. CI (`.github/workflows/ci.yml`) runs Spotless,
 ESLint, `tsc`, `./mvnw -B verify`, `npm audit`, OSV-Scanner and the ledger lint in one job.
 Planned, not built: GitHub Actions publishes the image to ghcr.io and deploys it to an Azure VM
 behind Caddy on every merge to `main` (D-003; details Q-007). See AGENTS.md sections 2 and 5.

@@ -87,16 +87,16 @@ Java 21 + Spring Boot 4.1 (Maven), PostgreSQL 16 + Flyway, React + TypeScript (V
 in `frontend/`, one service; Docker Compose locally; JUnit + Testcontainers; CI on
 GitHub Actions (D-008).
 
-Every command below was run on 2026-12-15 (Windows, Git Bash). First `cp .env.example .env`
+Every command below was run on 2026-12-28 (Windows, Git Bash). First `cp .env.example .env`
 and fill every value: the app refuses to start without them (D-007).
 
 ```bash
 # install:    ./mvnw -B dependency:go-offline && npm ci --prefix frontend
 # build:      ./mvnw -B package        # builds the frontend too; one jar in target/
-# run:        docker compose up --build   # app on :8080 + PostgreSQL 16 + Mailpit (:8025)
+# run:        docker compose up --build   # app on :8081 (APP_PORT, Q-017) + PostgreSQL 16 + Mailpit (:8025)
 #   dev:      docker compose up -d db
-#             set -a && . ./.env && set +a && ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
-#             npm run dev --prefix frontend   # :5173, proxies /api to :8080
+#             set -a && . ./.env && set +a && SERVER_PORT="${APP_PORT:-8081}" ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+#             npm run dev --prefix frontend   # :5173, proxies /api to :8081 (APP_PORT)
 #             # start Vite only after spring-boot:run is up: it runs `npm ci` and rewrites node_modules
 # test:       ./mvnw -B verify         # JUnit + Testcontainers; needs Docker running
 # lint/types: ./mvnw -B spotless:check
