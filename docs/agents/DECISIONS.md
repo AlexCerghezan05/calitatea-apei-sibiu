@@ -16,6 +16,7 @@
 - D-008 · Stack, layout și verificări (Spring Boot 4.1)
 - D-009 · TypeScript 6.0.x în frontend
 - D-010 · Dependabot pentru Maven, npm și GitHub Actions
+- D-011 · Branch-ul `main` e protejat printr-un ruleset GitHub
 
 ---
 
@@ -154,4 +155,17 @@
   (dependențe indirecte) și
   https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
   (`allow.update-types` limitează doar actualizările de versiune, nu pe cele de securitate).
+- **Confirmed:** 2026-12-28
+
+## D-011 · Branch-ul `main` e protejat printr-un ruleset GitHub
+- **Status:** approved
+- **Rule:** ruleset-ul „Protect main” (ID 30689782) e activ pe `main`, fără excepții, nici pentru owner:
+  - `main` nu se șterge și nu primește force push;
+  - orice schimbare intră printr-un PR, fără aprobări obligatorii;
+  - job-ul de CI `checks` (`.github/workflows/ci.yml`) trebuie să fie verde înainte de merge. Dacă
+    job-ul își schimbă numele, se schimbă și ruleset-ul, altfel niciun PR nu mai poate fi integrat;
+  - merge commit rămâne permis.
+- **Why:** un merge în `main` înseamnă deploy (D-003), deci acolo ajunge doar cod verificat de CI.
+  Nu se cer aprobări pentru că owner-ul lucrează singur.
+- **Evidence:** cererea owner-ului, 2026-12-28; `gh api repos/{owner}/{repo}/rulesets/30689782`.
 - **Confirmed:** 2026-12-28
