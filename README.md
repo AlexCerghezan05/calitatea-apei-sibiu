@@ -1,6 +1,7 @@
 # calitatea-apei-sibiu
 
-Calitatea apei potabile pe localități, cu alerte, pentru județul Sibiu.
+Calitatea apei potabile pe localități, cu alerte, pentru județul Sibiu și localitățile din
+județul Brașov deservite de Apă-Canal Sibiu.
 
 ## Scope
 
@@ -33,8 +34,7 @@ un singur serviciu; rulează pe o mașină virtuală Azure, cu deploy la fiecare
 `main`.
 
 **Încă nedecis.** Designul, screenshot-urile, detaliile de deploy, pragul de vechime și
-regula pentru depășiri, coordonatele pentru hartă, frecvența importului, serviciul de
-email, localitățile din jud. Brașov.
+regula pentru depășiri, limita pentru plumb, serviciul de email.
 
 ## Pentru cine lucrează la cod
 

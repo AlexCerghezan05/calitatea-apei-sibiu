@@ -34,10 +34,11 @@
 - Q-001 · What does the app do, for whom, and where does its data come from? · _answered_
 - Q-002 · Which stack, and which install, build, run, test and lint commands? · _answered_
 - Q-006 · What is the age threshold for „date vechi”, and how is a single exceedance treated versus a repeated one?
-- Q-008 · Where do the map coordinates come from (sampling point to street or locality): the PDFs, or geocoding, and with which service? · _investigating_
-- Q-009 · How often does the scheduled import run? · _investigating_
-- Q-011 · Are the Brașov county localities in the app? · _investigating_
-- Q-020 · Which limit do we show when the bulletin and the law differ (lead: 10 or 5 μg/l)?
-- Q-021 · When are two links on the page the same punct de prelevare?
+- Q-008 · Where do the map coordinates come from (sampling point to street or locality): the PDFs, or geocoding, and with which service? · _answered_
+- Q-009 · How often does the scheduled import run? · _answered_
+- Q-011 · Are the Brașov county localities in the app? · _answered_
+- Q-020 · Which limit do we show when the bulletin and the law differ (lead: 10 or 5 μg/l)? · _answered_
+- Q-021 · When are two links on the page the same punct de prelevare? · _answered_
+- Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l?
 
 ---

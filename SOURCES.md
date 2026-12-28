@@ -73,7 +73,7 @@ spune „la fel”, valorile coincid.
 | Cupru | 2,0 | mg/l | la fel |
 | 1,2-dicloretan | 3,0 | μg/l | la fel |
 | Fluoruri | 1,5 | mg/l | la fel |
-| Plumb | 10 până la 1.01.2036, apoi 5; din 1.01.2026, 5 cel puțin la punctul de furnizare al distribuției casnice | μg/l | **10** (Q-020) |
+| Plumb | 10 până la 1.01.2036, apoi 5; din 1.01.2026, 5 cel puțin la punctul de furnizare al distribuției casnice | μg/l | **10** (Q-022) |
 | Mercur | 1,0 | μg/l | la fel |
 | Nichel | 20 | μg/l | la fel |
 | Nitrați (în PDF: azotați) | 50 | mg/l | la fel |
@@ -88,6 +88,33 @@ spune „la fel”, valorile coincid.
 | Uraniu | 30 | μg/l | la fel |
 
 Pentru nitrați și nitriți legea mai cere: [nitrat]/50 + [nitrit]/3 ≤ 1 (mg/l).
+
+### Limite care se schimbă în timp
+
+Forma consolidată din 18.04.2024 a OG 7/2023. Anexa nr. 1 e obligatorie prin art. 5 alin. (1) și
+face parte din ordonanță prin art. 25.
+
+**Plumb — anexa nr. 1, tabelul B, nota 6** (citat exact):
+
+> Valoarea de 5 μg/l trebuie atinsă până la 1 ianuarie 2036. Până la data respectivă, valoarea maximă
+> admisă este de 10 μg/l. Începând cu 1 ianuarie 2026 trebuie să fie atinsă valoarea de 5 μg/l cel
+> puțin la punctul de furnizare al sistemului de distribuție casnică. Pentru materialele care vin în
+> contact cu apa potabilă se aplică valoarea de 5 μg/l la robinet, începând cu ianuarie 2025, în
+> conformitate cu prevederile art. 11 alin. (2) lit. b) din Directiva (UE) 2020/2.184.
+
+| Unde | Până la 1.01.2026 | De la 1.01.2026 | De la 1.01.2036 |
+|---|---|---|---|
+| Punctul de furnizare al distribuției casnice | 10 μg/l | 5 μg/l | 5 μg/l |
+| În rest, de exemplu robinetul consumatorului (art. 6 alin. (1) lit. a) | 10 μg/l | 10 μg/l | 5 μg/l |
+
+Tabelul e interpretarea noastră a notei 6. Ce rând se aplică buletinelor: Q-022.
+
+**Crom total — anexa nr. 1, tabelul B, nota 5:** „Valoarea de 25 μg/l trebuie atinsă până la 1 ianuarie
+2036. Până la data respectivă, valoarea aplicabilă este de 50 μg/l.”
+
+**Art. 22 alin. (1):** pentru bisfenol A, clorat, clorit, acizi haloacetici, microcistină LR, PFAS total,
+suma PFAS și uraniu, măsurile pentru respectarea valorilor din tabelul B se iau până la 1 ianuarie
+2026. Contează la perioada de valabilitate a acestor limite pentru probele din 2025.
 
 ### Tabelul C — indicatori
 
