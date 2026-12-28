@@ -15,6 +15,7 @@
 - D-007 · Configurație: fără valori de rezervă, conturi de test din variabile
 - D-008 · Stack, layout și verificări (Spring Boot 4.1)
 - D-009 · TypeScript 6.0.x în frontend
+- D-010 · Dependabot pentru Maven, npm și GitHub Actions
 
 ---
 
@@ -112,7 +113,7 @@
 
 ## D-008 · Stack, layout și verificări (Spring Boot 4.1)
 - **Status:** approved
-- **Rule:** D-001, cu Spring Boot **4.1.x** (4.1.3 azi) în loc de 3, și cu versiunile
+- **Rule:** D-001, cu Spring Boot **4.1.x** (4.1.4 azi) în loc de 3, și cu versiunile
   compatibile: springdoc-openapi 3.1.x (construit pe Boot 4.1; 3.2.x e pe Boot 4.2),
   Spring Session 4.1, Testcontainers 2.x, Flyway 12. Restul lui D-001 rămâne neschimbat.
 - **Why:** suportul OSS pentru Spring Boot 3.5 s-a încheiat la 30.06.2026; pentru 4.1 ține
@@ -122,6 +123,7 @@
   Aprobat de owner la 2026-12-15 (D-001 → superseded-by D-008).
   2026-12-28: 4.1.3 → 4.1.4 (commit 824e7ff), pentru CVE-2026-118028 (GHSA-hjgg-fgrg-v37h):
   Tomcat 11.0.27 → 11.0.30.
+- **Confirmed:** 2026-12-28
 
 ## D-009 · TypeScript 6.0.x în frontend
 - **Status:** approved
@@ -134,3 +136,22 @@
   acord la 2026-12-12 („notează-l ca PROPOSAL”).
   Aprobat de owner la 2026-12-15.
 - **Confirmed:** 2026-12-15
+
+## D-010 · Dependabot pentru Maven, npm și GitHub Actions
+- **Status:** approved
+- **Rule:**
+  - Alertele și actualizările de securitate Dependabot sunt pornite în setările repo-ului.
+  - `.github/dependabot.yml` caută versiuni noi săptămânal, cu cel mult un PR grupat pe
+    ecosistem. Maven și npm: doar versiuni patch, deci Boot rămâne pe 4.1.x și springdoc pe
+    3.1.x (D-008), iar TypeScript pe 6.0.x (D-009). GitHub Actions: orice versiune nouă.
+  - Fără merge automat: un merge în `main` înseamnă deploy (D-003).
+- **Why:** CVE-2026-118028 a fost publicat pe 2026-11-20 și a fost văzut abia pe 2026-12-28, la
+  un push făcut pentru altceva. Actualizările de securitate singure nu ajung: la Maven,
+  Dependabot nu repară o dependență indirectă dacă trebuie schimbat și părintele ei (Tomcat
+  vine prin Spring Boot). Versiunile patch săptămânale acoperă cazul acesta.
+- **Evidence:** aprobat de owner la 2026-12-28. Documentația GitHub, citită în aceeași zi:
+  https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates
+  (dependențe indirecte) și
+  https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+  (`allow.update-types` limitează doar actualizările de versiune, nu pe cele de securitate).
+- **Confirmed:** 2026-12-28
