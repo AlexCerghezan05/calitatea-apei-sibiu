@@ -34,7 +34,7 @@ un singur serviciu; rulează pe o mașină virtuală Azure, cu deploy la fiecare
 `main`.
 
 **Încă nedecis.** Designul, screenshot-urile, detaliile de deploy, pragul de vechime și
-regula pentru depășiri, limita pentru plumb, serviciul de email.
+regula pentru depășiri, serviciul de email.
 
 ## Pentru cine lucrează la cod
 

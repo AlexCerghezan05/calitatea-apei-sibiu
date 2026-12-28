@@ -111,7 +111,7 @@
 - **Confirmed:** 2026-12-28
 
 ## Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** the lead entry in the parameter dictionary; the depășire rule for lead.
 - **Who answers:** the repo owner, maybe after asking the Apă-Canal Sibiu laboratory
 - **Context:** since 1 January 2026 two values are in force at once, by place (OG 7/2023, annex 1,
@@ -119,5 +119,8 @@
   distribution system, 10 μg/l as the general maximum until 1 January 2036. The date alone
   does not choose between them, and the bulletins give a street, not the kind of place (consumer's
   tap or supply point). In the 10 analysed bulletins lead appears once, <1,52 μg/l, under both.
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-28) The cautious option: 5 μg/l for samples from 1 January 2026. Next to the
+  value, the app explains that 10 μg/l stays the limit at the consumer's tap until 1 January 2036,
+  quoting note 6. To be reviewed if the Apă-Canal laboratory says where the samples are taken.
+- **Recorded as:** D-015
+- **Confirmed:** 2026-12-28
