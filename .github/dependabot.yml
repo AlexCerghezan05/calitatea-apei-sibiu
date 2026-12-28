@@ -1,0 +1,36 @@
+# Dependabot (D-010): one grouped PR a week per ecosystem, never merged automatically (D-003).
+# update-types limits version updates only; security updates may propose any version.
+version: 2
+updates:
+  # Patch only: Spring Boot stays on 4.1.x, springdoc on 3.1.x (D-008).
+  # Boot patches also bring the fixes for indirect dependencies, such as Tomcat.
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-patch"]
+    groups:
+      maven-patch:
+        patterns: ["*"]
+
+  # Patch only: TypeScript stays on 6.0.x (D-009).
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-patch"]
+    groups:
+      npm-patch:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
