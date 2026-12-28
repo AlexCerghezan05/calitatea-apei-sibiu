@@ -103,7 +103,7 @@ and fill every value: the app refuses to start without them (D-007).
 #             npm run lint --prefix frontend        # eslint .
 #             npm run typecheck --prefix frontend   # tsc -b; noEmit is set in tsconfig.*.json
 # audit:      npm audit --omit=dev --prefix frontend
-#             docker run --rm -v "$PWD:/src" -w /src ghcr.io/google/osv-scanner-action:v2.7.1 \
+#             docker run --rm -v "$PWD:/src" -w /src ghcr.io/google/osv-scanner-action:v2.8.1 \
 #               --lockfile=pom.xml --lockfile=frontend/package-lock.json   # same image as CI
 # ci:         .github/workflows/ci.yml runs all of the checks above on every push and PR
 # screenshot: not set (Q-004)
