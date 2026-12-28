@@ -61,3 +61,4 @@
   - The original PDFs carry a person's name in the `Author` metadata: never store it.
 - **Evidence:** the owner's answer to Q-001, 2026-12-10; the source named in D-002; the analysis of
   10 bulletins and of the page, 2026-12-28 (`DATA.md`, `SOURCES.md`).
+- **Confirmed:** 2026-12-28

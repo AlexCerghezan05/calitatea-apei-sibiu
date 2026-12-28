@@ -152,9 +152,10 @@ Propunerile de mai jos nu sunt decizii. Devin reguli doar după ce le confirmi.
   turbiditatea de 2,78 UNT din Str. Șaguna, 2025.
 - **Limite cu două capete:** clorul liber (0,1–0,5) și pH-ul (6,5–9,5) pot fi depășite și în jos.
 - **Plumb:** PDF-ul arată 10 μg/l. Legea cere 5 μg/l din 1 ianuarie 2026 cel puțin la punctul de
-  furnizare al distribuției casnice (anexa 1, tabelul B, nota 6). Ce limită arătăm: Q-020.
-- **Propunere:** se salvează limita tipărită în buletin și se compară cu dicționarul; o diferență
-  se raportează.
+  furnizare al distribuției casnice (anexa 1, tabelul B, nota 6). Ce limită se aplică: Q-022.
+- **Răspunsul la Q-020** (D-013): limitele din dicționar au perioadă de valabilitate și
+  articol de lege, iar proba se compară cu limita valabilă la data prelevării. Limita tipărită în
+  buletin se păstrează doar ca informație.
 
 ### Identificarea buletinului și a punctului
 
@@ -170,7 +171,7 @@ Propunerile de mai jos nu sunt decizii. Devin reguli doar după ce le confirmi.
 - **Titlul nu are format fix:** județul apare la început, la final sau deloc, iar separatorul e uneori
   punct (`com. Recea. loc. Săsciori`).
 - **Același punct poate avea două linkuri:** „Str. Șaguna” (2025) și „Str. Andrei Șaguna” (2026) au
-  același titlu în PDF. Regula pentru astfel de cazuri: Q-021.
+  același titlu în PDF, deci sunt același punct cu două buletine (Q-021; D-014).
 - **O notă contrazice tabelul:** la Avrig, nota spune că toți trihalometanii sunt sub limita de
   cuantificare, dar totalul e 59,69 μg/l. Se salvează valoarea din tabel; notele nu se interpretează.
 

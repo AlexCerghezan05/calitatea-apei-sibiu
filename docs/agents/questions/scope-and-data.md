@@ -37,7 +37,7 @@
 - **Recorded as:**
 
 ## Q-008 · Where do the map coordinates come from (sampling point to street or locality): the PDFs, or geocoding, and with which service?
-- **Status:** investigating
+- **Status:** answered
 - **Blocks:** the map; the punct de prelevare model.
 - **Who answers:** the repo owner, after the PDF analysis
 - **Proposed answer:** (2026-12-28) Geocoding, because the PDFs hold no coordinates, only a locality
@@ -48,11 +48,14 @@
   (https://operations.osmfoundation.org/policies/nominatim/): at most 1 request per second, one
   thread, own User-Agent, results cached, attribution shown. About 123 points fit a one-time run.
 - **Evidence:** `DATA.md`; the policy, read 2026-12-28.
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-28) Yes: geocoded once with Nominatim, within its policy (at most 1 request per
+  second, own User-Agent), results kept in the repo and checked by hand, with the OpenStreetMap
+  attribution visible on the map.
+- **Recorded as:** D-012
+- **Confirmed:** 2026-12-28
 
 ## Q-009 · How often does the scheduled import run?
-- **Status:** investigating
+- **Status:** answered
 - **Blocks:** the import schedule (D-004).
 - **Who answers:** the repo owner
 - **Proposed answer:** (2026-12-28) Once a day. The site probably keeps a single bulletin per sampling
@@ -62,11 +65,13 @@
   (the server answers 304 to `If-Modified-Since`).
 - **Evidence:** `DATA.md`; 123 links, one per sampling point with one sure exception (Șaguna);
   uploads in every month from February to December 2026.
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-28) Daily, at a fixed hour at night, Romanian time (Europe/Bucharest). The exact
+  hour is set in the import plan.
+- **Recorded as:** here; D-004 points to this question
+- **Confirmed:** 2026-12-28
 
 ## Q-011 · Are the Brașov county localities in the app?
-- **Status:** investigating
+- **Status:** answered
 - **Blocks:** the import filter; the map extent.
 - **Who answers:** the repo owner
 - **Proposed answer:** (2026-12-28) Yes, all 20 bulletins: 12 for localities in Brașov county and 8 for
@@ -75,24 +80,44 @@
   locality keeps its county, and the map extent covers both areas. The app's description, today
   only „județul Sibiu” (README.md), would name both.
 - **Evidence:** `DATA.md`: 3 of the 10 analysed bulletins are from Brașov county.
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-28) Yes, all 20 bulletins from Brașov county, Făgăraș included, with the county
+  shown next to the locality.
+- **Recorded as:** README.md (Scope); C-001
+- **Confirmed:** 2026-12-28
 
 ## Q-020 · Which limit do we show when the bulletin and the law differ (lead: 10 or 5 μg/l)?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** the valoare limită of lead in the parameter dictionary; the depășire rule for it.
 - **Who answers:** the repo owner
 - **Context:** the bulletins print 10 μg/l. OG 7/2023, annex 1, table B, note 6 asks for 5 μg/l from
   1 January 2026 at least at the supply point of the domestic distribution system, and allows
   10 μg/l elsewhere until 1 January 2036 (`SOURCES.md`).
-- **Answer:**
-- **Recorded as:**
+- **Answer:** (2026-12-28) Limits in the dictionary have a validity period (from / to) and the cited
+  article of law. A sample is compared with the limit valid on its sampling date. The limit printed
+  in the PDF is kept only as information. For lead, which of the two values in force since
+  1 January 2026 applies to our samples: Q-022.
+- **Recorded as:** D-013; SOURCES.md
+- **Confirmed:** 2026-12-28
 
 ## Q-021 · When are two links on the page the same punct de prelevare?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** the punct de prelevare model; the history chart.
 - **Who answers:** the repo owner
 - **Context:** „Str. Șaguna” (2025) and „Str. Andrei Șaguna” (2026) are two links, but both PDFs are
   titled „Sibiu, str. A. Șaguna”. Titles have no fixed layout (`DATA.md`).
+- **Answer:** (2026-12-28) If the title and the sampling place in the PDF are identical, it is the same
+  punct de prelevare with two bulletins (history); the name on the site becomes an alias.
+- **Recorded as:** D-014
+- **Confirmed:** 2026-12-28
+
+## Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l?
+- **Status:** open
+- **Blocks:** the lead entry in the parameter dictionary; the depășire rule for lead.
+- **Who answers:** the repo owner, maybe after asking the Apă-Canal Sibiu laboratory
+- **Context:** since 1 January 2026 two values are in force at once, by place (OG 7/2023, annex 1,
+  table B, note 6; quoted in `SOURCES.md`): 5 μg/l at least at the supply point of the domestic
+  distribution system, 10 μg/l as the general maximum until 1 January 2036. The date alone
+  does not choose between them, and the bulletins give a street, not the kind of place (consumer's
+  tap or supply point). In the 10 analysed bulletins lead appears once, <1,52 μg/l, under both.
 - **Answer:**
 - **Recorded as:**
