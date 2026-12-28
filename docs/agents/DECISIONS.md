@@ -164,8 +164,9 @@
   - orice schimbare intră printr-un PR, fără aprobări obligatorii;
   - job-ul de CI `checks` (`.github/workflows/ci.yml`) trebuie să fie verde înainte de merge. Dacă
     job-ul își schimbă numele, se schimbă și ruleset-ul, altfel niciun PR nu mai poate fi integrat;
-  - merge commit rămâne permis.
+  - singura metodă de merge permisă e merge commit; squash și rebase sunt blocate.
 - **Why:** un merge în `main` înseamnă deploy (D-003), deci acolo ajunge doar cod verificat de CI.
-  Nu se cer aprobări pentru că owner-ul lucrează singur.
-- **Evidence:** cererea owner-ului, 2026-12-28; `gh api repos/{owner}/{repo}/rulesets/30689782`.
+  Nu se cer aprobări pentru că owner-ul lucrează singur. Doar merge commit, ca istoricul de
+  commit-uri să nu se piardă din greșeală la un merge din interfața GitHub.
+- **Evidence:** cererile owner-ului, 2026-12-28; `gh api repos/{owner}/{repo}/rulesets/30689782`.
 - **Confirmed:** 2026-12-28
