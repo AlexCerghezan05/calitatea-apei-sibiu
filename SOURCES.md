@@ -73,7 +73,7 @@ spune „la fel”, valorile coincid.
 | Cupru | 2,0 | mg/l | la fel |
 | 1,2-dicloretan | 3,0 | μg/l | la fel |
 | Fluoruri | 1,5 | mg/l | la fel |
-| Plumb | 10 până la 1.01.2036, apoi 5; din 1.01.2026, 5 cel puțin la punctul de furnizare al distribuției casnice | μg/l | **10** (D-015, propusă) |
+| Plumb | 10 până la 1.01.2036, apoi 5; din 1.01.2026, 5 cel puțin la punctul de furnizare al distribuției casnice | μg/l | **10** (D-015) |
 | Mercur | 1,0 | μg/l | la fel |
 | Nichel | 20 | μg/l | la fel |
 | Nitrați (în PDF: azotați) | 50 | mg/l | la fel |
@@ -108,7 +108,7 @@ face parte din ordonanță prin art. 25.
 | În rest, de exemplu robinetul consumatorului (art. 6 alin. (1) lit. a) | 10 μg/l | 10 μg/l | 5 μg/l |
 
 Tabelul e interpretarea noastră a notei 6. Pentru buletine se aplică primul rând, varianta
-prudentă (Q-022; D-015, propusă).
+prudentă (Q-022; D-015).
 
 **Crom total — anexa nr. 1, tabelul B, nota 5:** „Valoarea de 25 μg/l trebuie atinsă până la 1 ianuarie
 2036. Până la data respectivă, valoarea aplicabilă este de 50 μg/l.”

@@ -122,5 +122,5 @@
 - **Answer:** (2026-12-28) The cautious option: 5 μg/l for samples from 1 January 2026. Next to the
   value, the app explains that 10 μg/l stays the limit at the consumer's tap until 1 January 2036,
   quoting note 6. To be reviewed if the Apă-Canal laboratory says where the samples are taken.
-- **Recorded as:** D-015 (proposed)
+- **Recorded as:** D-015
 - **Confirmed:** 2026-12-28
