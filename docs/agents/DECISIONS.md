@@ -20,6 +20,7 @@
 - D-012 · Coordonatele punctelor de prelevare: geocodare o singură dată, cu Nominatim
 - D-013 · Valorile limită au perioadă de valabilitate și articol de lege
 - D-014 · Același titlu în PDF înseamnă același punct de prelevare
+- D-015 · Plumb: 5 μg/l pentru probele de la 1 ianuarie 2026 · _proposed_
 
 ---
 
@@ -208,3 +209,17 @@
   au ambele titlul „Sibiu, str. A. Șaguna” (`DATA.md`).
 - **Evidence:** răspunsul owner-ului la Q-021, 2026-12-28; aprobată de owner în aceeași zi.
 - **Confirmed:** 2026-12-28
+
+## D-015 · Plumb: 5 μg/l pentru probele de la 1 ianuarie 2026
+- **Status:** proposed
+- **Rule:**
+  - Probele prelevate până la 31 decembrie 2025 se compară cu 10 μg/l, cele de la 1 ianuarie
+    2026 cu 5 μg/l, oricare ar fi locul prelevării. Perioadele stau în dicționar (D-013).
+  - Lângă valoarea plumbului, aplicația explică faptul că 10 μg/l rămâne limita la robinetul
+    consumatorului până la 1 ianuarie 2036, cu citatul din OG 7/2023, anexa nr. 1, tabelul B,
+    nota 6 (textul exact: `SOURCES.md`).
+  - Se revizuiește dacă laboratorul Apă-Canal Sibiu spune unde se iau probele.
+- **Why:** varianta prudentă: e mai sigură pentru consumator. Din 2026 legea are două valori, după
+  loc, iar buletinele nu spun tipul locului. Datele actuale sunt sub ambele limite: singura valoare
+  de plumb din cele 10 buletine analizate e <1,52 μg/l (celelalte 113 nu au fost verificate).
+- **Evidence:** răspunsul owner-ului la Q-022, 2026-12-28; `SOURCES.md`.

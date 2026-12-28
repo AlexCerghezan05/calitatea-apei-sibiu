@@ -39,6 +39,6 @@
 - Q-011 · Are the Brașov county localities in the app? · _answered_
 - Q-020 · Which limit do we show when the bulletin and the law differ (lead: 10 or 5 μg/l)? · _answered_
 - Q-021 · When are two links on the page the same punct de prelevare? · _answered_
-- Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l?
+- Q-022 · Which lead limit applies to our samples from 1 January 2026: 10 or 5 μg/l? · _answered_
 
 ---
